@@ -179,6 +179,69 @@
         </div>
     </div>
 
+    <!-- ==================== MODAL ĐĂNG NHẬP QUẢN TRỊ VIÊN (ADMIN) ==================== -->
+    <div id="adminLoginModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-sm w-full p-6 shadow-2xl border-4 border-rose-400 animate-pop text-center">
+            <div class="text-5xl mb-2">🛡️</div>
+            <h3 class="text-xl font-black text-rose-600 dark:text-rose-400 mb-1">XÁC THỰC TÀI KHOẢN ADMIN</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 font-semibold mb-4">Chỉ tài khoản Admin mới có quyền thay đổi hình đại diện banner (Mã mặc định: <span class="text-rose-600 dark:text-rose-300 font-black">admin123</span>)</p>
+            <input type="password" id="adminPasswordInput" placeholder="Nhập mật khẩu Admin..." 
+                class="w-full text-center text-lg font-black py-3 px-4 rounded-2xl border-2 border-rose-300 dark:border-slate-600 bg-rose-50/50 dark:bg-slate-700 mb-2 focus:outline-none focus:border-rose-500">
+            <p id="adminErrorMsg" class="text-rose-500 text-sm font-bold h-5 mb-3"></p>
+            <div class="flex gap-3">
+                <button onclick="closeModal('adminLoginModal')" class="flex-1 bg-slate-200 dark:bg-slate-700 font-bold py-3 rounded-2xl cursor-pointer">Đóng</button>
+                <button onclick="verifyAdminLogin()" class="flex-1 bg-rose-500 hover:bg-rose-600 text-white font-extrabold py-3 rounded-2xl btn-3d cursor-pointer">Đăng nhập</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL CHỈNH SỬA AVATAR BANNER (CHỈ DÀNH CHO ADMIN) ==================== -->
+    <div id="editBannerAvatarModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-4 border-sky-400 animate-pop space-y-5">
+            <div class="flex items-center justify-between border-b-2 border-slate-100 dark:border-slate-700 pb-3">
+                <h3 class="text-xl font-black text-sky-600 dark:text-sky-400 flex items-center gap-2">
+                    <span>🖼️</span> ĐỔI HÌNH ĐẠI DIỆN BANNER
+                </h3>
+                <span class="bg-rose-100 text-rose-600 text-xs font-black px-2.5 py-1 rounded-full">🛡️ ADMIN</span>
+            </div>
+
+            <!-- Xem trước hình ảnh -->
+            <div class="flex flex-col items-center justify-center bg-sky-50 dark:bg-slate-700/60 p-4 rounded-2xl border-2 border-dashed border-sky-300">
+                <div class="w-32 h-32 rounded-full overflow-hidden bg-gradient-to-br from-sky-400 to-indigo-500 border-4 border-white shadow-md flex items-center justify-center">
+                    <img id="avatarPreviewImg" src="" alt="Xem trước Avatar" class="w-full h-full object-cover hidden">
+                    <div id="avatarPreviewDefault" class="text-white text-center text-xs font-black px-2">Hình mặc định Bé Lớp 1</div>
+                </div>
+                <span class="text-xs font-bold text-slate-500 dark:text-slate-400 mt-2">Xem trước hiển thị trên Banner</span>
+            </div>
+
+            <!-- Tải ảnh từ máy tính/điện thoại -->
+            <div class="space-y-2">
+                <label class="block text-sm font-extrabold text-slate-700 dark:text-slate-200">1. Chọn ảnh từ thiết bị (Tự động tối ưu):</label>
+                <input type="file" id="bannerAvatarFileInput" accept="image/*" onchange="handleBannerImageUpload(event)"
+                    class="w-full text-sm font-bold text-slate-600 dark:text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-black file:bg-sky-100 file:text-sky-700 hover:file:bg-sky-200 cursor-pointer">
+            </div>
+
+            <!-- Hoặc nhập đường dẫn URL ảnh -->
+            <div class="space-y-2">
+                <label class="block text-sm font-extrabold text-slate-700 dark:text-slate-200">2. Hoặc dán đường dẫn hình ảnh (URL):</label>
+                <input type="url" id="bannerAvatarUrlInput" oninput="previewBannerAvatarUrl(this.value)" placeholder="https://example.com/avatar.png"
+                    class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-600 dark:bg-slate-700 text-sm font-bold focus:outline-none focus:border-sky-500">
+            </div>
+
+            <div class="flex flex-wrap gap-2.5 pt-2">
+                <button type="button" onclick="resetBannerAvatarToDefault()" class="px-4 py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-800 font-extrabold text-sm cursor-pointer">
+                    🔄 Về mặc định
+                </button>
+                <button type="button" onclick="closeModal('editBannerAvatarModal')" class="flex-1 py-3 rounded-2xl bg-slate-200 dark:bg-slate-700 font-extrabold text-sm cursor-pointer">
+                    Hủy
+                </button>
+                <button type="button" onclick="saveBannerAvatarRealtime()" class="flex-1 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-black text-sm btn-3d btn-3d-blue cursor-pointer">
+                    💾 LƯU & ĐỒNG BỘ
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== HEADER / THANH ĐIỀU HƯỚNG ==================== -->
     <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-800/95 backdrop-blur-md border-b-4 border-sky-200 dark:border-slate-700 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -235,6 +298,12 @@
                             </div>
                             <div class="text-[10px] font-bold text-sky-600 dark:text-sky-400">Đổi tên ✏️</div>
                         </div>
+                    </button>
+
+                    <!-- Nút Quản trị viên (Admin) -->
+                    <button id="adminHeaderBtn" onclick="openAdminModal()" title="Đăng nhập tài khoản Admin để chỉnh sửa giao diện" class="flex items-center gap-1.5 bg-rose-100 hover:bg-rose-200 dark:bg-rose-900/50 dark:hover:bg-rose-800/70 text-rose-700 dark:text-rose-300 border-2 border-rose-300 dark:border-rose-700 px-3 py-2 rounded-2xl font-black text-xs sm:text-sm transition cursor-pointer">
+                        <span>🛡️</span>
+                        <span id="adminBadgeLabel" class="hidden sm:inline">Admin</span>
                     </button>
 
                     <!-- Hamburger Button Mobile -->
@@ -313,19 +382,19 @@
                             Cùng làm bài trắc nghiệm và khám phá những điều thú vị nhé!
                         </p>
                         <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-                            <button onclick="scrollToSubjects()" class="w-full sm:w-auto bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-slate-900 font-black text-xl px-8 py-4 rounded-2xl btn-3d btn-3d-yellow flex items-center justify-center gap-3 cursor-pointer">
-                                <span>🚀 BẮT ĐẦU HỌC</span>
-                            </button>
-                            <button onclick="startQuickRandomQuiz()" class="w-full sm:w-auto bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white border-2 border-white/60 font-extrabold text-lg px-6 py-3.5 rounded-2xl transition flex items-center justify-center gap-2 cursor-pointer">
-                                <span>🎲 BÀI THI NGẪU NHIÊN</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Hình minh họa SVG Bé học sinh lớp 1 đang ngồi học vui vẻ -->
+                    <!-- Hình minh họa SVG Bé học sinh lớp 1 đang ngồi học vui vẻ (Có nút chỉnh sửa cho Admin) -->
                     <div class="lg:col-span-5 flex justify-center">
-                        <div class="w-64 h-64 sm:w-72 sm:h-72 bg-white/20 backdrop-blur-md rounded-full p-4 flex items-center justify-center border-4 border-white/40 shadow-inner animate-float">
-                            <svg viewBox="0 0 240 240" class="w-full h-full drop-shadow-lg" xmlns="http://www.w3.org/2000/svg">
+                        <div class="relative group w-64 h-64 sm:w-72 sm:h-72 bg-white/20 backdrop-blur-md rounded-full p-4 flex items-center justify-center border-4 border-white/40 shadow-inner animate-float">
+                            <!-- Nút chỉnh sửa chỉ hiển thị khi đã đăng nhập tài khoản Admin -->
+                            <button id="editBannerAvatarBtn" onclick="openEditBannerAvatarModal()" title="Chỉnh sửa hình đại diện (Chỉ Admin)" class="hidden absolute -bottom-2 right-4 z-20 bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-black text-xs sm:text-sm px-4 py-2 rounded-full shadow-lg border-2 border-white flex items-center gap-1.5 cursor-pointer transition transform hover:scale-105">
+                                <span>📷</span> Đổi ảnh (Admin)
+                            </button>
+
+                            <!-- Ảnh tùy chỉnh do Admin tải lên -->
+                            <img id="bannerCustomAvatarImg" src="" alt="Avatar Bé Vui Học" class="hidden w-full h-full object-cover rounded-full shadow-lg">
+
+                            <!-- Hình SVG mặc định -->
+                            <svg id="bannerDefaultAvatarSvg" viewBox="0 0 240 240" class="w-full h-full drop-shadow-lg" xmlns="http://www.w3.org/2000/svg">
                                 <!-- Mặt trời & Ngôi sao -->
                                 <circle cx="45" cy="45" r="18" fill="#FDE047"/>
                                 <path d="M195 35 L199 45 L210 45 L201 52 L204 62 L195 56 L186 62 L189 52 L180 45 L191 45 Z" fill="#FACC15"/>
@@ -567,17 +636,17 @@
                 <div class="space-y-3">
                     <label class="block text-lg font-black text-slate-800 dark:text-white">2. Số lượng câu hỏi:</label>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="countOptions">
-                        <button type="button" onclick="selectOption('count', 5, this)" class="setup-opt-count p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-600 font-extrabold text-center cursor-pointer transition">
-                            5 câu
-                        </button>
-                        <button type="button" onclick="selectOption('count', 10, this)" class="setup-opt-count active-opt p-3.5 rounded-2xl border-3 border-sky-400 bg-sky-50 dark:bg-sky-900/40 font-black text-sky-700 dark:text-sky-300 text-center cursor-pointer transition">
-                            10 câu (Chuẩn)
-                        </button>
-                        <button type="button" onclick="selectOption('count', 15, this)" class="setup-opt-count p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-600 font-extrabold text-center cursor-pointer transition">
+                        <button type="button" onclick="selectOption('count', 15, this)" class="setup-opt-count active-opt p-3.5 rounded-2xl border-3 border-sky-400 bg-sky-50 dark:bg-sky-900/40 font-black text-sky-700 dark:text-sky-300 text-center cursor-pointer transition">
                             15 câu
                         </button>
                         <button type="button" onclick="selectOption('count', 20, this)" class="setup-opt-count p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-600 font-extrabold text-center cursor-pointer transition">
                             20 câu
+                        </button>
+                        <button type="button" onclick="selectOption('count', 25, this)" class="setup-opt-count p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-600 font-extrabold text-center cursor-pointer transition">
+                            25 câu
+                        </button>
+                        <button type="button" onclick="selectOption('count', 30, this)" class="setup-opt-count p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-600 font-extrabold text-center cursor-pointer transition">
+                            30 câu
                         </button>
                     </div>
                 </div>
@@ -586,17 +655,17 @@
                 <div class="space-y-3">
                     <label class="block text-lg font-black text-slate-800 dark:text-white">3. Chế độ thời gian:</label>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="timeOptions">
-                        <button type="button" onclick="selectOption('time', 0, this)" class="setup-opt-time active-opt p-3.5 rounded-2xl border-3 border-amber-400 bg-amber-50 dark:bg-amber-900/40 font-black text-amber-700 dark:text-amber-300 text-center cursor-pointer transition">
-                            ⏱ Không giới hạn
-                        </button>
-                        <button type="button" onclick="selectOption('time', 10, this)" class="setup-opt-time p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-600 font-extrabold text-center cursor-pointer transition">
-                            ⏱ 10 phút
-                        </button>
-                        <button type="button" onclick="selectOption('time', 20, this)" class="setup-opt-time p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-600 font-extrabold text-center cursor-pointer transition">
+                        <button type="button" onclick="selectOption('time', 20, this)" class="setup-opt-time active-opt p-3.5 rounded-2xl border-3 border-amber-400 bg-amber-50 dark:bg-amber-900/40 font-black text-amber-700 dark:text-amber-300 text-center cursor-pointer transition">
                             ⏱ 20 phút
                         </button>
                         <button type="button" onclick="selectOption('time', 30, this)" class="setup-opt-time p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-600 font-extrabold text-center cursor-pointer transition">
                             ⏱ 30 phút
+                        </button>
+                        <button type="button" onclick="selectOption('time', 40, this)" class="setup-opt-time p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-600 font-extrabold text-center cursor-pointer transition">
+                            ⏱ 40 phút
+                        </button>
+                        <button type="button" onclick="selectOption('time', 50, this)" class="setup-opt-time p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-600 font-extrabold text-center cursor-pointer transition">
+                            ⏱ 50 phút
                         </button>
                     </div>
                 </div>
@@ -1085,6 +1154,10 @@
         let auth = null;
         let currentUser = null;
         let realtimeLeaderboardList = [];
+        let isAdminAuthenticated = false;
+        let globalBannerAvatar = "";
+        let tempAvatarData = "";
+        const ADMIN_SECRET_PASS = "admin123";
 
         if (firebaseConfig) {
             const app = initializeApp(firebaseConfig);
@@ -1625,8 +1698,8 @@
         let quizSession = {
             subject: "toan",
             difficulty: "easy",
-            questionCount: 10,
-            timeLimitMinutes: 0,
+            questionCount: 15,
+            timeLimitMinutes: 20,
             questions: [],
             userAnswers: [],
             currentIndex: 0,
@@ -1688,6 +1761,19 @@
                     renderLeaderboards();
                 }, (err) => {
                     console.error("Lỗi đồng bộ bảng xếp hạng Realtime:", err);
+                });
+
+                // Lắng nghe cấu hình giao diện công khai (Avatar Banner do Admin cập nhật) theo thời gian thực
+                const siteConfigRef = doc(db, 'artifacts', appId, 'public', 'data', 'site_config', 'banner');
+                onSnapshot(siteConfigRef, (docSnap) => {
+                    if (docSnap.exists()) {
+                        globalBannerAvatar = docSnap.data().avatarUrl || "";
+                    } else {
+                        globalBannerAvatar = "";
+                    }
+                    applyBannerAvatarUI();
+                }, (err) => {
+                    console.error("Lỗi đồng bộ cấu hình Banner:", err);
                 });
 
                 return true;
@@ -1964,9 +2050,39 @@
         function startQuickRandomQuiz() {
             quizSession.subject = 'random';
             quizSession.difficulty = 'easy';
-            quizSession.questionCount = 10;
-            quizSession.timeLimitMinutes = 0;
+            quizSession.questionCount = 15;
+            quizSession.timeLimitMinutes = 20;
             startConfiguredQuiz();
+        }
+
+        // Bổ sung câu hỏi tổng hợp nếu ngân hàng câu hỏi của môn học ít hơn số lượng yêu cầu (VD: 25 hoặc 30 câu)
+        function buildExtendedPool(subjectKey) {
+            let basePool = questionBank[subjectKey].map(q => ({ ...q, subjectKey }));
+            if (basePool.length >= 30) return basePool;
+
+            // Tạo thêm các biến thể câu hỏi Toán học hoặc lấy bổ sung từ ngân hàng câu hỏi để luôn đủ ít nhất 30 câu
+            if (subjectKey === 'toan') {
+                const extraMath = [
+                    { question: "4 + 5 = ?", options: ["8", "9", "10", "7"], answer: 1, explanation: "4 cộng 5 bằng 9.", difficulty: "easy" },
+                    { question: "9 - 4 = ?", options: ["4", "5", "6", "3"], answer: 1, explanation: "9 trừ 4 bằng 5.", difficulty: "easy" },
+                    { question: "6 + 4 = ?", options: ["9", "10", "11", "8"], answer: 1, explanation: "6 cộng 4 bằng 10.", difficulty: "easy" },
+                    { question: "15 - 5 = ?", options: ["5", "10", "15", "20"], answer: 1, explanation: "15 trừ 5 bằng 10.", difficulty: "medium" },
+                    { question: "7 + 8 = ?", options: ["14", "15", "16", "13"], answer: 1, explanation: "7 cộng 8 bằng 15.", difficulty: "medium" },
+                    { question: "Điền dấu thích hợp: 12 ... 9", options: [">", "<", "=", "-"], answer: 0, explanation: "12 lớn hơn 9 (12 > 9).", difficulty: "easy" },
+                    { question: "Số liền trước của số 15 là số nào?", options: ["16", "14", "13", "10"], answer: 1, explanation: "Số liền trước của 15 là 14.", difficulty: "easy" },
+                    { question: "50 + 20 = ?", options: ["60", "70", "80", "30"], answer: 1, explanation: "5 chục cộng 2 chục bằng 7 chục (70).", difficulty: "hard" },
+                    { question: "90 - 30 = ?", options: ["50", "60", "70", "40"], answer: 1, explanation: "9 chục trừ 3 chục bằng 6 chục (60).", difficulty: "hard" },
+                    { question: "Hình vuông có mấy cạnh bằng nhau?", options: ["2 cạnh", "3 cạnh", "4 cạnh", "5 cạnh"], answer: 2, explanation: "Hình vuông có 4 cạnh dài bằng nhau.", difficulty: "easy" }
+                ];
+                basePool = [...basePool, ...extraMath.map(q => ({ ...q, subjectKey: 'toan' }))];
+            } else {
+                // Bổ sung từ ngân hàng câu hỏi tổng hợp nếu cần cho đủ 30 câu
+                const allOther = Object.keys(questionBank)
+                    .filter(k => k !== subjectKey)
+                    .flatMap(k => questionBank[k].map(q => ({ ...q, subjectKey: k })));
+                basePool = [...basePool, ...shuffleArray(allOther)];
+            }
+            return basePool;
         }
 
         function startConfiguredQuiz() {
@@ -1977,7 +2093,7 @@
                     questionBank[k].forEach(q => pool.push({ ...q, subjectKey: k }));
                 });
             } else {
-                pool = questionBank[quizSession.subject].map(q => ({ ...q, subjectKey: quizSession.subject }));
+                pool = buildExtendedPool(quizSession.subject);
             }
 
             // Ưu tiên lọc theo cấp độ, nếu không đủ số câu thì lấy bổ sung từ các cấp độ khác để đảm bảo đủ số câu hỏi
@@ -1989,7 +2105,7 @@
                 filtered = shuffleArray(filtered);
             }
 
-            // Cắt đúng số lượng câu yêu cầu (không lặp câu)
+            // Cắt đúng số lượng câu yêu cầu (15, 20, 25 hoặc 30 câu)
             quizSession.questions = filtered.slice(0, Math.min(quizSession.questionCount, filtered.length));
             quizSession.userAnswers = new Array(quizSession.questions.length).fill(null);
             quizSession.currentIndex = 0;
@@ -2716,6 +2832,158 @@
             }
         }
 
+        /**
+         * 11. PHÂN QUYỀN TÀI KHOẢN ADMIN & CHỈNH SỬA AVATAR BANNER REALTIME
+         */
+        function openAdminModal() {
+            if (isAdminAuthenticated) {
+                openEditBannerAvatarModal();
+                return;
+            }
+            document.getElementById('adminPasswordInput').value = "";
+            document.getElementById('adminErrorMsg').textContent = "";
+            document.getElementById('adminLoginModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('adminPasswordInput').focus(), 100);
+        }
+
+        function verifyAdminLogin() {
+            const pass = document.getElementById('adminPasswordInput').value.trim();
+            if (pass === ADMIN_SECRET_PASS) {
+                isAdminAuthenticated = true;
+                closeModal('adminLoginModal');
+                updateAdminUIState();
+                playSoundEffect('correct');
+                openEditBannerAvatarModal();
+            } else {
+                document.getElementById('adminErrorMsg').textContent = "❌ Mật khẩu Admin không chính xác!";
+                playSoundEffect('wrong');
+            }
+        }
+
+        function updateAdminUIState() {
+            const editBtn = document.getElementById('editBannerAvatarBtn');
+            const adminBtn = document.getElementById('adminHeaderBtn');
+            const adminLabel = document.getElementById('adminBadgeLabel');
+
+            if (isAdminAuthenticated) {
+                if (editBtn) editBtn.classList.remove('hidden');
+                if (adminBtn) {
+                    adminBtn.classList.remove('bg-rose-100', 'text-rose-700', 'border-rose-300');
+                    adminBtn.classList.add('bg-emerald-100', 'text-emerald-700', 'border-emerald-400');
+                }
+                if (adminLabel) adminLabel.textContent = "Admin ✓";
+            } else {
+                if (editBtn) editBtn.classList.add('hidden');
+            }
+        }
+
+        function applyBannerAvatarUI() {
+            const customImg = document.getElementById('bannerCustomAvatarImg');
+            const defaultSvg = document.getElementById('bannerDefaultAvatarSvg');
+            if (!customImg || !defaultSvg) return;
+
+            if (globalBannerAvatar) {
+                customImg.src = globalBannerAvatar;
+                customImg.classList.remove('hidden');
+                defaultSvg.classList.add('hidden');
+            } else {
+                customImg.classList.add('hidden');
+                defaultSvg.classList.remove('hidden');
+            }
+        }
+
+        function openEditBannerAvatarModal() {
+            if (!isAdminAuthenticated) {
+                openAdminModal();
+                return;
+            }
+            tempAvatarData = globalBannerAvatar;
+            document.getElementById('bannerAvatarFileInput').value = "";
+            document.getElementById('bannerAvatarUrlInput').value = globalBannerAvatar.startsWith('http') ? globalBannerAvatar : "";
+            updateAvatarPreviewModal(tempAvatarData);
+            document.getElementById('editBannerAvatarModal').classList.remove('hidden');
+        }
+
+        function updateAvatarPreviewModal(src) {
+            const prevImg = document.getElementById('avatarPreviewImg');
+            const prevDef = document.getElementById('avatarPreviewDefault');
+            if (src) {
+                prevImg.src = src;
+                prevImg.classList.remove('hidden');
+                prevDef.classList.add('hidden');
+            } else {
+                prevImg.classList.add('hidden');
+                prevDef.classList.remove('hidden');
+            }
+        }
+
+        // Nén và tối ưu kích thước ảnh tải lên để lưu mượt mà trên Realtime Database
+        function handleBannerImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxSize = 360;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > h) {
+                        if (w > maxSize) { h *= maxSize / w; w = maxSize; }
+                    } else {
+                        if (h > maxSize) { w *= maxSize / h; h = maxSize; }
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    tempAvatarData = canvas.toDataURL('image/webp', 0.85);
+                    document.getElementById('bannerAvatarUrlInput').value = "";
+                    updateAvatarPreviewModal(tempAvatarData);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function previewBannerAvatarUrl(url) {
+            tempAvatarData = url.trim();
+            updateAvatarPreviewModal(tempAvatarData);
+        }
+
+        function resetBannerAvatarToDefault() {
+            tempAvatarData = "";
+            document.getElementById('bannerAvatarFileInput').value = "";
+            document.getElementById('bannerAvatarUrlInput').value = "";
+            updateAvatarPreviewModal("");
+        }
+
+        async function saveBannerAvatarRealtime() {
+            if (!isAdminAuthenticated) return;
+            globalBannerAvatar = tempAvatarData;
+            applyBannerAvatarUI();
+            closeModal('editBannerAvatarModal');
+            playSoundEffect('correct');
+
+            if (db && currentUser) {
+                const syncDot = document.getElementById('cloudSyncIndicator');
+                if (syncDot) syncDot.className = "w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping inline-block";
+                try {
+                    const siteConfigRef = doc(db, 'artifacts', appId, 'public', 'data', 'site_config', 'banner');
+                    await setDoc(siteConfigRef, {
+                        avatarUrl: globalBannerAvatar,
+                        updatedBy: currentUser.uid,
+                        updatedAt: new Date().toISOString()
+                    }, { merge: true });
+                    if (syncDot) syncDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block";
+                } catch (e) {
+                    console.error("Lỗi lưu Avatar Banner lên Realtime:", e);
+                    if (syncDot) syncDot.className = "w-2.5 h-2.5 rounded-full bg-rose-500 inline-block";
+                }
+            }
+        }
+
         // Gắn các hàm điều khiển lên đối tượng window để các sự kiện onclick trong HTML gọi được từ script type="module"
         Object.assign(window, {
             navigateTo,
@@ -2741,7 +3009,14 @@
             clearHistoryConfirm,
             toggleSetting,
             toggleTheme,
-            setTheme
+            setTheme,
+            openAdminModal,
+            verifyAdminLogin,
+            openEditBannerAvatarModal,
+            handleBannerImageUpload,
+            previewBannerAvatarUrl,
+            resetBannerAvatarToDefault,
+            saveBannerAvatarRealtime
         });
     </script>
 </body>
