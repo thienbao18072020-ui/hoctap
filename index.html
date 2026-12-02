@@ -242,6 +242,118 @@
         </div>
     </div>
 
+    <!-- ==================== MODAL QUẢN LÝ & BIÊN TẬP BỘ ĐỀ TRẮC NGHIỆM (ADMIN) ==================== -->
+    <div id="adminQuizManagerModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 hidden">
+        <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border-4 border-rose-400 animate-pop overflow-hidden">
+            <!-- Header Modal -->
+            <div class="p-4 sm:p-6 bg-rose-50 dark:bg-slate-800 border-b-2 border-rose-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-2xl sm:text-3xl">🛠️</span>
+                    <div>
+                        <h3 class="text-lg sm:text-2xl font-black text-rose-600 dark:text-rose-400">QUẢN LÝ BỘ ĐỀ TRẮC NGHIỆM</h3>
+                        <p class="text-xs font-bold text-slate-500 dark:text-slate-400">Thêm, sửa hoặc xóa câu hỏi cho từng môn học (Tự động đồng bộ)</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeModal('adminQuizManagerModal')" class="w-10 h-10 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 text-slate-700 dark:text-white font-black text-lg flex items-center justify-center cursor-pointer">
+                    ✖
+                </button>
+            </div>
+
+            <!-- Tabs chọn Môn học -->
+            <div class="px-4 sm:px-6 py-3 bg-slate-50 dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="switchAdminQuizSubject('toan')" data-admin-subj="toan" class="admin-subj-tab px-3.5 py-2 rounded-xl font-black text-sm bg-sky-500 text-white shadow cursor-pointer">🔢 Toán</button>
+                    <button type="button" onclick="switchAdminQuizSubject('tiengViet')" data-admin-subj="tiengViet" class="admin-subj-tab px-3.5 py-2 rounded-xl font-bold text-sm bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 cursor-pointer">🔤 Tiếng Việt</button>
+                    <button type="button" onclick="switchAdminQuizSubject('tnxh')" data-admin-subj="tnxh" class="admin-subj-tab px-3.5 py-2 rounded-xl font-bold text-sm bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 cursor-pointer">🌱 Tự Nhiên & XH</button>
+                    <button type="button" onclick="switchAdminQuizSubject('tiengAnh')" data-admin-subj="tiengAnh" class="admin-subj-tab px-3.5 py-2 rounded-xl font-bold text-sm bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 cursor-pointer">🇬🇧 Tiếng Anh</button>
+                </div>
+                <button type="button" onclick="openAdminQuestionForm(-1)" class="bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white font-black text-sm px-4 py-2 rounded-xl btn-3d btn-3d-green cursor-pointer">
+                    ➕ Thêm câu hỏi mới
+                </button>
+            </div>
+
+            <!-- Nội dung cuộn bên trong -->
+            <div class="p-4 sm:p-6 overflow-y-auto space-y-5 flex-1">
+                <!-- Form Thêm / Chỉnh sửa câu hỏi -->
+                <form id="adminQuestionEditorForm" onsubmit="saveAdminQuestion(event)" class="hidden bg-sky-50 dark:bg-slate-700/80 p-5 rounded-2xl border-2 border-sky-300 dark:border-sky-600 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h4 id="adminFormTitle" class="text-lg font-black text-sky-700 dark:text-sky-300">➕ Thêm câu hỏi trắc nghiệm mới</h4>
+                        <button type="button" onclick="cancelAdminQuestionForm()" class="text-xs font-extrabold text-slate-500 hover:text-rose-500 cursor-pointer">✖ Đóng khung nhập</button>
+                    </div>
+                    <input type="hidden" id="adminEditIndex" value="-1">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                        <div class="sm:col-span-9">
+                            <label class="block text-xs font-extrabold mb-1">Nội dung câu hỏi (*):</label>
+                            <input type="text" id="adminQText" required placeholder="VD: 5 + 4 = ?" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-sky-200 dark:border-slate-600 dark:bg-slate-800 font-bold text-sm focus:outline-none focus:border-sky-500">
+                        </div>
+                        <div class="sm:col-span-3">
+                            <label class="block text-xs font-extrabold mb-1">Biểu tượng / Emoji:</label>
+                            <input type="text" id="adminQVisual" placeholder="VD: 🍎🍎" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-sky-200 dark:border-slate-600 dark:bg-slate-800 font-bold text-sm text-center focus:outline-none focus:border-sky-500">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-extrabold mb-1">Đáp án A (*):</label>
+                            <input type="text" id="adminOpt0" required placeholder="Nhập lựa chọn A..." class="w-full px-3.5 py-2 rounded-xl border-2 border-slate-200 dark:border-slate-600 dark:bg-slate-800 font-bold text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold mb-1">Đáp án B (*):</label>
+                            <input type="text" id="adminOpt1" required placeholder="Nhập lựa chọn B..." class="w-full px-3.5 py-2 rounded-xl border-2 border-slate-200 dark:border-slate-600 dark:bg-slate-800 font-bold text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold mb-1">Đáp án C (*):</label>
+                            <input type="text" id="adminOpt2" required placeholder="Nhập lựa chọn C..." class="w-full px-3.5 py-2 rounded-xl border-2 border-slate-200 dark:border-slate-600 dark:bg-slate-800 font-bold text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold mb-1">Đáp án D (*):</label>
+                            <input type="text" id="adminOpt3" required placeholder="Nhập lựa chọn D..." class="w-full px-3.5 py-2 rounded-xl border-2 border-slate-200 dark:border-slate-600 dark:bg-slate-800 font-bold text-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                        <div class="sm:col-span-3">
+                            <label class="block text-xs font-extrabold mb-1">Đáp án đúng:</label>
+                            <select id="adminCorrectAns" class="w-full px-3 py-2.5 rounded-xl border-2 border-emerald-300 dark:border-slate-600 dark:bg-slate-800 font-black text-sm">
+                                <option value="0">Đáp án A</option>
+                                <option value="1">Đáp án B</option>
+                                <option value="2">Đáp án C</option>
+                                <option value="3">Đáp án D</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-3">
+                            <label class="block text-xs font-extrabold mb-1">Mức độ:</label>
+                            <select id="adminQDifficulty" class="w-full px-3 py-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-600 dark:bg-slate-800 font-bold text-sm">
+                                <option value="easy">🟢 Dễ</option>
+                                <option value="medium">🔵 Trung bình</option>
+                                <option value="hard">🟠 Khá</option>
+                                <option value="challenge">🔴 Thử thách</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-6">
+                            <label class="block text-xs font-extrabold mb-1">Lời giải thích cho bé:</label>
+                            <input type="text" id="adminQExplanation" placeholder="VD: 5 cộng 4 bằng 9." class="w-full px-3.5 py-2 rounded-xl border-2 border-slate-200 dark:border-slate-600 dark:bg-slate-800 font-bold text-sm">
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end gap-2.5 pt-1">
+                        <button type="button" onclick="cancelAdminQuestionForm()" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-600 font-extrabold text-sm cursor-pointer">Hủy</button>
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-black text-sm btn-3d btn-3d-blue cursor-pointer">💾 LƯU CÂU HỎI</button>
+                    </div>
+                </form>
+
+                <!-- Danh sách câu hỏi hiện có của môn -->
+                <div class="space-y-3">
+                    <h4 id="adminQuestionListHeader" class="font-black text-base text-slate-700 dark:text-slate-200">Danh sách câu hỏi</h4>
+                    <div id="adminQuestionsListContainer" class="space-y-3">
+                        <!-- Render bằng JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== HEADER / THANH ĐIỀU HƯỚNG ==================== -->
     <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-800/95 backdrop-blur-md border-b-4 border-sky-200 dark:border-slate-700 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -331,6 +443,9 @@
             <button onclick="openParentModal(); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-xl font-extrabold text-base text-purple-600 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-slate-700 flex items-center gap-3">
                 <span>🔐</span> Khu vực Phụ huynh
             </button>
+            <button id="mobileAdminQuizBtn" onclick="openAdminQuizManager(); toggleMobileMenu()" class="hidden w-full text-left px-4 py-3 rounded-xl font-extrabold text-base text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-slate-700 flex items-center gap-3">
+                <span>📝</span> Quản lý Bộ đề (Admin)
+            </button>
             <button onclick="navigateTo('guide'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-xl font-extrabold text-base hover:bg-sky-50 dark:hover:bg-slate-700 flex items-center gap-3">
                 <span>📖</span> Hướng dẫn
             </button>
@@ -364,7 +479,6 @@
 
             <!-- Banner Chào Mừng Lớn -->
             <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sky-400 via-blue-500 to-indigo-600 text-white p-6 sm:p-10 lg:p-12 shadow-xl border-4 border-white dark:border-slate-700">
-                <!-- Họa tiết trang trí nền -->
                 <div class="absolute top-4 right-8 text-4xl opacity-30 animate-pulse select-none pointer-events-none">⭐</div>
                 <div class="absolute bottom-6 left-10 text-5xl opacity-25 animate-bounce-slow select-none pointer-events-none">🌈</div>
                 <div class="absolute top-1/2 right-1/3 text-4xl opacity-20 select-none pointer-events-none">✏️</div>
@@ -391,48 +505,34 @@
                         </div>
                     </div>
 
-                    <!-- Hình minh họa SVG Bé học sinh lớp 1 đang ngồi học vui vẻ (Có nút chỉnh sửa cho Admin) -->
+                    <!-- Hình minh họa SVG Bé học sinh lớp 1 (Có nút chỉnh sửa cho Admin) -->
                     <div class="lg:col-span-5 flex justify-center">
                         <div class="relative group w-64 h-64 sm:w-72 sm:h-72 bg-white/20 backdrop-blur-md rounded-full p-4 flex items-center justify-center border-4 border-white/40 shadow-inner animate-float">
-                            <!-- Nút chỉnh sửa chỉ hiển thị khi đã đăng nhập tài khoản Admin -->
                             <button id="editBannerAvatarBtn" onclick="openEditBannerAvatarModal()" title="Chỉnh sửa hình đại diện (Chỉ Admin)" class="hidden absolute -bottom-2 right-4 z-20 bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-black text-xs sm:text-sm px-4 py-2 rounded-full shadow-lg border-2 border-white flex items-center gap-1.5 cursor-pointer transition transform hover:scale-105">
                                 <span>📷</span> Đổi ảnh (Admin)
                             </button>
 
-                            <!-- Ảnh tùy chỉnh do Admin tải lên -->
                             <img id="bannerCustomAvatarImg" src="" alt="Avatar Bé Vui Học" class="hidden w-full h-full object-cover rounded-full shadow-lg" onerror="this.classList.add('hidden'); document.getElementById('bannerDefaultAvatarSvg').classList.remove('hidden');">
 
-                            <!-- Hình SVG mặc định -->
                             <svg id="bannerDefaultAvatarSvg" viewBox="0 0 240 240" class="w-full h-full drop-shadow-lg" xmlns="http://www.w3.org/2000/svg">
-                                <!-- Mặt trời & Ngôi sao -->
                                 <circle cx="45" cy="45" r="18" fill="#FDE047"/>
                                 <path d="M195 35 L199 45 L210 45 L201 52 L204 62 L195 56 L186 62 L189 52 L180 45 L191 45 Z" fill="#FACC15"/>
-                                <!-- Tóc sau -->
                                 <circle cx="120" cy="95" r="46" fill="#334155"/>
-                                <!-- Thân áo đồng phục lớp 1 -->
                                 <path d="M70 185 C70 145, 170 145, 170 185 Z" fill="#FFFFFF"/>
-                                <!-- Khăn quàng / Cổ áo đỏ xinh xắn -->
                                 <path d="M100 146 L120 168 L140 146 Z" fill="#EF4444"/>
                                 <path d="M114 162 L108 185 L120 180 L132 185 L126 162 Z" fill="#DC2626"/>
-                                <!-- Khuôn mặt -->
                                 <circle cx="120" cy="102" r="38" fill="#FDBA74"/>
-                                <!-- Má hồng -->
                                 <circle cx="98" cy="112" r="6" fill="#F472B6" opacity="0.6"/>
                                 <circle cx="142" cy="112" r="6" fill="#F472B6" opacity="0.6"/>
-                                <!-- Mắt vui vẻ -->
                                 <circle cx="106" cy="98" r="5" fill="#1E293B"/>
                                 <circle cx="108" cy="96" r="2" fill="#FFFFFF"/>
                                 <circle cx="134" cy="98" r="5" fill="#1E293B"/>
                                 <circle cx="136" cy="96" r="2" fill="#FFFFFF"/>
-                                <!-- Miệng cười tươi -->
                                 <path d="M110 116 Q120 128 130 116" stroke="#1E293B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-                                <!-- Tóc mái -->
                                 <path d="M82 95 C85 60, 155 60, 158 95 C145 78, 125 85, 120 75 C110 85, 92 78, 82 95 Z" fill="#1E293B"/>
-                                <!-- Quyển sách mở trên bàn -->
                                 <path d="M55 180 L120 192 L185 180 L185 210 L120 222 L55 210 Z" fill="#38BDF8"/>
                                 <path d="M62 175 L120 187 L178 175 L178 202 L120 214 L62 202 Z" fill="#FEF08A"/>
                                 <line x1="120" y1="187" x2="120" y2="214" stroke="#EAB308" stroke-width="3"/>
-                                <!-- Bút chì -->
                                 <g transform="translate(168, 130) rotate(25)">
                                     <rect x="0" y="0" width="10" height="38" rx="2" fill="#FB923C"/>
                                     <polygon points="0,38 10,38 5,48" fill="#FDE68A"/>
@@ -451,6 +551,12 @@
                         📚 CHỌN MÔN HỌC CỦA BÉ
                     </h2>
                     <p class="text-slate-600 dark:text-slate-300 font-bold">Bé hãy chọn một môn học yêu thích bên dưới để bắt đầu luyện tập nhé!</p>
+                    <!-- Thanh công cụ Admin quản lý bộ đề ngay tại khu vực Môn học -->
+                    <div id="adminSubjectsToolbar" class="hidden pt-2 flex flex-wrap items-center justify-center gap-3">
+                        <button onclick="openAdminQuizManager('toan')" class="bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-black text-sm sm:text-base px-5 py-2.5 rounded-2xl btn-3d shadow-md flex items-center gap-2 cursor-pointer">
+                            <span>🛠️</span> QUẢN LÝ & THÊM BỘ ĐỀ TRẮC NGHIỆM (ADMIN)
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Grid 4 Môn học -->
@@ -469,7 +575,10 @@
                                         <h3 class="text-2xl font-black text-slate-800 dark:text-white">🔢 TOÁN LỚP 1</h3>
                                     </div>
                                 </div>
-                                <span class="bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-300 text-xs font-extrabold px-3 py-1 rounded-full" id="count-toan">30+ câu</span>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="openAdminQuizManager('toan')" title="Chỉnh sửa bộ đề Toán" class="admin-subject-edit-btn hidden bg-rose-100 hover:bg-rose-200 text-rose-700 font-black text-xs px-2.5 py-1.5 rounded-xl border border-rose-300 cursor-pointer">✏️ Sửa đề</button>
+                                    <span class="bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-300 text-xs font-extrabold px-3 py-1 rounded-full" id="count-toan">30+ câu</span>
+                                </div>
                             </div>
                             <div class="flex flex-wrap gap-2 mb-6">
                                 <span class="px-3 py-1 bg-sky-50 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-sm font-bold">Đếm số</span>
@@ -499,7 +608,10 @@
                                         <h3 class="text-2xl font-black text-slate-800 dark:text-white">🔤 TIẾNG VIỆT</h3>
                                     </div>
                                 </div>
-                                <span class="bg-pink-100 dark:bg-pink-900 text-pink-700 dark:text-pink-300 text-xs font-extrabold px-3 py-1 rounded-full" id="count-tiengViet">30+ câu</span>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="openAdminQuizManager('tiengViet')" title="Chỉnh sửa bộ đề Tiếng Việt" class="admin-subject-edit-btn hidden bg-rose-100 hover:bg-rose-200 text-rose-700 font-black text-xs px-2.5 py-1.5 rounded-xl border border-rose-300 cursor-pointer">✏️ Sửa đề</button>
+                                    <span class="bg-pink-100 dark:bg-pink-900 text-pink-700 dark:text-pink-300 text-xs font-extrabold px-3 py-1 rounded-full" id="count-tiengViet">30+ câu</span>
+                                </div>
                             </div>
                             <div class="flex flex-wrap gap-2 mb-6">
                                 <span class="px-3 py-1 bg-pink-50 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-sm font-bold">Nhận biết chữ cái</span>
@@ -529,7 +641,10 @@
                                         <h3 class="text-2xl font-black text-slate-800 dark:text-white">🌎 TỰ NHIÊN & XÃ HỘI</h3>
                                     </div>
                                 </div>
-                                <span class="bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold px-3 py-1 rounded-full" id="count-tnxh">30+ câu</span>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="openAdminQuizManager('tnxh')" title="Chỉnh sửa bộ đề Tự nhiên & Xã hội" class="admin-subject-edit-btn hidden bg-rose-100 hover:bg-rose-200 text-rose-700 font-black text-xs px-2.5 py-1.5 rounded-xl border border-rose-300 cursor-pointer">✏️ Sửa đề</button>
+                                    <span class="bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold px-3 py-1 rounded-full" id="count-tnxh">30+ câu</span>
+                                </div>
                             </div>
                             <div class="flex flex-wrap gap-2 mb-6">
                                 <span class="px-3 py-1 bg-emerald-50 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-sm font-bold">Cơ thể con người</span>
@@ -558,7 +673,10 @@
                                         <h3 class="text-2xl font-black text-slate-800 dark:text-white">🔤 TIẾNG ANH</h3>
                                     </div>
                                 </div>
-                                <span class="bg-amber-100 dark:bg-amber-900 text-amber-700 dark:text-amber-300 text-xs font-extrabold px-3 py-1 rounded-full" id="count-tiengAnh">30+ câu</span>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="openAdminQuizManager('tiengAnh')" title="Chỉnh sửa bộ đề Tiếng Anh" class="admin-subject-edit-btn hidden bg-rose-100 hover:bg-rose-200 text-rose-700 font-black text-xs px-2.5 py-1.5 rounded-xl border border-rose-300 cursor-pointer">✏️ Sửa đề</button>
+                                    <span class="bg-amber-100 dark:bg-amber-900 text-amber-700 dark:text-amber-300 text-xs font-extrabold px-3 py-1 rounded-full" id="count-tiengAnh">30+ câu</span>
+                                </div>
                             </div>
                             <div class="flex flex-wrap gap-2 mb-6">
                                 <span class="px-3 py-1 bg-amber-50 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-sm font-bold">Alphabet</span>
@@ -1154,10 +1272,10 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
         import { getDatabase, ref, set, get, onValue } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
 
-        // Cấu hình Firebase dự án của bạn (quanlylaptop-be80a)
+        // Cấu hình Firebase dự án
         const userFirebaseConfig = {
             apiKey: "AIzaSyDzOUi0j50I_dMwA3JFRvUDMNdn1t84050",
             authDomain: "quanlylaptop-be80a.firebaseapp.com",
@@ -1180,6 +1298,7 @@
         let isAdminAuthenticated = false;
         let globalBannerAvatar = "";
         let tempAvatarData = "";
+        let currentAdminSubject = "toan";
         const ADMIN_SECRET_PASS = "admin123";
 
         try {
@@ -1191,7 +1310,7 @@
             console.error("Lỗi khởi tạo Firebase:", initErr);
         }
 
-        // Chuẩn hóa tên học sinh thành khóa duy nhất để đồng bộ xuyên thiết bị (PC <-> Điện thoại)
+        // Chuẩn hóa tên học sinh thành khóa duy nhất để đồng bộ xuyên thiết bị
         function getStudentSyncKey(name) {
             if (!name) return null;
             return name
@@ -1205,7 +1324,7 @@
         }
 
         /**
-         * 1. NGÂN HÀNG CÂU HỎI (Dễ dàng bổ sung thêm hàng trăm/nghìn câu hỏi)
+         * 1. NGÂN HÀNG CÂU HỎI
          */
         const questionBank = {
             toan: [
@@ -1442,7 +1561,7 @@
                 },
                 {
                     question: "Tiếng 'sách' gồm những âm và vần nào ghép lại?",
-                    options: ["Âm s và vần ách", "Âm x và vần ách", "Âm s và vần ách", "Âm ch và vần á"],
+                    options: ["Âm s và vần ách", "Âm x và vần ách", "Âm s và vần ắc", "Âm ch và vần á"],
                     answer: 0,
                     explanation: "Âm đầu 's' ghép với vần 'ách' và thanh sắc tạo thành tiếng 'sách'.",
                     difficulty: "medium",
@@ -1740,7 +1859,6 @@
             isFinished: false
         };
 
-        // Xử lý êm ái khi Firebase Realtime Database chưa mở quyền Rules (lưu cục bộ mà không làm rối giao diện của bé)
         function showFirebasePermissionHelp() {
             const idBadge = document.getElementById('userIdBadge');
             if (idBadge) idBadge.textContent = "Đang lưu tiến độ học tập trên thiết bị này";
@@ -1788,21 +1906,36 @@
                 } else {
                     await signInAnonymously(auth);
                 }
-            } catch (authErr) {
-                // Tiếp tục kết nối Realtime Database trực tiếp ngay cả khi chưa bật Anonymous Auth
-            }
+            } catch (authErr) {}
 
             try {
                 onAuthStateChanged(auth, (user) => {
                     currentUser = user;
                 });
 
-                // 1. Lắng nghe dữ liệu công khai theo thời gian thực ngay lập tức (Avatar Banner & Bảng xếp hạng)
                 if (rtdb) {
                     onValue(ref(rtdb, 'be_vui_hoc/site_config/banner'), (snapshot) => {
                         const val = snapshot.val();
                         globalBannerAvatar = (val && val.avatarUrl) ? val.avatarUrl : "";
                         applyBannerAvatarUI();
+                    }, (err) => {
+                        if (String(err).includes('PERMISSION_DENIED')) showFirebasePermissionHelp();
+                    });
+
+                    onValue(ref(rtdb, 'be_vui_hoc/question_bank'), (snapshot) => {
+                        const cloudBank = snapshot.val();
+                        if (cloudBank && typeof cloudBank === 'object') {
+                            ['toan', 'tiengViet', 'tnxh', 'tiengAnh'].forEach(k => {
+                                if (Array.isArray(cloudBank[k]) && cloudBank[k].length > 0) {
+                                    questionBank[k] = cloudBank[k];
+                                }
+                            });
+                            saveQuestionBankLocal();
+                            updateSubjectCountsUI();
+                            if (!document.getElementById('adminQuizManagerModal').classList.contains('hidden')) {
+                                renderAdminQuestionsList();
+                            }
+                        }
                     }, (err) => {
                         if (String(err).includes('PERMISSION_DENIED')) showFirebasePermissionHelp();
                     });
@@ -1817,7 +1950,6 @@
                     });
                 }
 
-                // 2. Nếu bé đã có tên, tải hồ sơ đồng bộ từ máy chủ Firebase về
                 if (appState.studentName) {
                     await syncProfileFromCloudByName(appState.studentName);
                 }
@@ -1834,7 +1966,7 @@
             }
         }
 
-        // Tải hồ sơ học sinh từ Firebase theo Tên (giúp nhập tên trên máy khác là thấy ngay dữ liệu)
+        // Tải hồ sơ học sinh từ Firebase theo Tên
         async function syncProfileFromCloudByName(studentName) {
             const syncKey = getStudentSyncKey(studentName);
             if (!syncKey) return false;
@@ -1875,7 +2007,7 @@
             return false;
         }
 
-        // Lưu dữ liệu lên Firebase Realtime Database & Firestore để mọi thiết bị đều thấy ngay
+        // Lưu dữ liệu lên Firebase Realtime Database & Firestore
         async function saveData() {
             saveToLocalFallback();
             if (!db && !rtdb) return;
@@ -1908,7 +2040,6 @@
             let syncedSuccess = false;
             let permissionDenied = false;
 
-            // 1. Lưu lên Firebase Realtime Database
             if (rtdb) {
                 try {
                     if (appState.studentName) {
@@ -1926,7 +2057,6 @@
                 }
             }
 
-            // 2. Đồng bộ song song / dự phòng lên Cloud Firestore
             if (db && currentUser) {
                 try {
                     if (appState.studentName) {
@@ -1953,7 +2083,7 @@
         }
 
         /**
-         * 3. HỆ THỐNG ÂM THANH TỔNG HỢP (TONE.JS) - KHÔNG CẦN FILE MP3 NGOÀI
+         * 3. HỆ THỐNG ÂM THANH TỔNG HỢP (TONE.JS)
          */
         let bgMusicLoop = null;
 
@@ -2022,6 +2152,7 @@
          */
         window.onload = async function() {
             loadFromLocalFallback();
+            loadQuestionBankLocal();
             await initRealtimeDatabase();
             applyBannerAvatarUI();
             applyTheme(appState.settings.theme);
@@ -2054,6 +2185,20 @@
                 }
             });
 
+            // Hỗ trợ nhấn Enter trong ô nhập mật khẩu Admin & PIN Phụ huynh
+            document.getElementById('adminPasswordInput').addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    verifyAdminLogin();
+                }
+            });
+            document.getElementById('parentPinInput').addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    verifyParentPin();
+                }
+            });
+
             navigateTo('home');
         };
 
@@ -2073,10 +2218,14 @@
 
         function updateStudentProfileUI() {
             const name = appState.studentName || "Bé Yêu";
-            document.getElementById('headerStudentName').textContent = name;
-            document.getElementById('greetingStudentName').textContent = name;
-            document.getElementById('achStudentName').textContent = name.toUpperCase();
-            document.getElementById('parentReportChildName').textContent = name;
+            const headerEl = document.getElementById('headerStudentName');
+            const greetingEl = document.getElementById('greetingStudentName');
+            const achEl = document.getElementById('achStudentName');
+            const parentEl = document.getElementById('parentReportChildName');
+            if (headerEl) headerEl.textContent = name;
+            if (greetingEl) greetingEl.textContent = name;
+            if (achEl) achEl.textContent = name.toUpperCase();
+            if (parentEl) parentEl.textContent = name;
         }
 
         function openEditNameModal() {
@@ -2088,13 +2237,20 @@
         function updateSubjectCountsUI() {
             Object.keys(questionBank).forEach(subj => {
                 const el = document.getElementById(`count-${subj}`);
-                if (el) el.textContent = `30+ câu hỏi`;
+                const count = Array.isArray(questionBank[subj]) ? questionBank[subj].length : 0;
+                if (el) el.textContent = `${count} câu hỏi`;
             });
         }
 
         function navigateTo(viewName) {
             if (viewName !== 'quiz' && quizSession.timerInterval) {
                 clearInterval(quizSession.timerInterval);
+            }
+
+            // Hỗ trợ điều hướng trực tiếp sang phần Môn học trên Trang chủ
+            if (viewName === 'subjects') {
+                scrollToSubjects();
+                return;
             }
 
             document.querySelectorAll('.app-view').forEach(el => el.classList.add('hidden'));
@@ -2121,7 +2277,14 @@
         }
 
         function scrollToSubjects() {
-            navigateTo('home');
+            document.querySelectorAll('.app-view').forEach(el => el.classList.add('hidden'));
+            document.getElementById('view-home').classList.remove('hidden');
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-sky-500', 'text-white', 'shadow');
+                if (btn.dataset.nav === 'subjects') {
+                    btn.classList.add('bg-sky-500', 'text-white', 'shadow');
+                }
+            });
             const sec = document.getElementById('subjectsSection');
             if (sec) sec.scrollIntoView({ behavior: 'smooth' });
         }
@@ -2953,9 +3116,15 @@
             const editBtn = document.getElementById('editBannerAvatarBtn');
             const adminBtn = document.getElementById('adminHeaderBtn');
             const adminLabel = document.getElementById('adminBadgeLabel');
+            const subjectsToolbar = document.getElementById('adminSubjectsToolbar');
+            const mobileAdminBtn = document.getElementById('mobileAdminQuizBtn');
+            const subjectEditBtns = document.querySelectorAll('.admin-subject-edit-btn');
 
             if (isAdminAuthenticated) {
                 if (editBtn) editBtn.classList.remove('hidden');
+                if (subjectsToolbar) subjectsToolbar.classList.remove('hidden');
+                if (mobileAdminBtn) mobileAdminBtn.classList.remove('hidden');
+                subjectEditBtns.forEach(b => b.classList.remove('hidden'));
                 if (adminBtn) {
                     adminBtn.classList.remove('bg-rose-100', 'text-rose-700', 'border-rose-300');
                     adminBtn.classList.add('bg-emerald-100', 'text-emerald-700', 'border-emerald-400');
@@ -2963,6 +3132,9 @@
                 if (adminLabel) adminLabel.textContent = "Admin ✓";
             } else {
                 if (editBtn) editBtn.classList.add('hidden');
+                if (subjectsToolbar) subjectsToolbar.classList.add('hidden');
+                if (mobileAdminBtn) mobileAdminBtn.classList.add('hidden');
+                subjectEditBtns.forEach(b => b.classList.add('hidden'));
             }
         }
 
@@ -2996,6 +3168,7 @@
         function updateAvatarPreviewModal(src) {
             const prevImg = document.getElementById('avatarPreviewImg');
             const prevDef = document.getElementById('avatarPreviewDefault');
+            if (!prevImg || !prevDef) return;
             if (src) {
                 prevImg.src = src;
                 prevImg.classList.remove('hidden');
@@ -3093,7 +3266,192 @@
             }
         }
 
-        // Gắn các hàm điều khiển lên đối tượng window để các sự kiện onclick trong HTML gọi được từ script type="module"
+        /**
+         * 12. QUẢN LÝ & CHỈNH SỬA BỘ ĐỀ TRẮC NGHIỆM (ADMIN)
+         */
+        function saveQuestionBankLocal() {
+            try {
+                localStorage.setItem('be_vui_hoc_qbank_v1', JSON.stringify(questionBank));
+            } catch (e) {}
+        }
+
+        function loadQuestionBankLocal() {
+            try {
+                const saved = localStorage.getItem('be_vui_hoc_qbank_v1');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    ['toan', 'tiengViet', 'tnxh', 'tiengAnh'].forEach(k => {
+                        if (Array.isArray(parsed[k]) && parsed[k].length > 0) {
+                            questionBank[k] = parsed[k];
+                        }
+                    });
+                }
+            } catch (e) {}
+        }
+
+        async function syncQuestionBankToCloud() {
+            saveQuestionBankLocal();
+            updateSubjectCountsUI();
+            if (rtdb) {
+                try {
+                    await set(ref(rtdb, 'be_vui_hoc/question_bank'), questionBank);
+                } catch (e) {}
+            }
+            if (db && currentUser) {
+                try {
+                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'site_config', 'question_bank'), {
+                        bank: questionBank,
+                        updatedAt: new Date().toISOString()
+                    }, { merge: true });
+                } catch (e) {}
+            }
+        }
+
+        function openAdminQuizManager(subjectKey = 'toan') {
+            if (!isAdminAuthenticated) {
+                openAdminModal();
+                return;
+            }
+            currentAdminSubject = subjectKey;
+            cancelAdminQuestionForm();
+            switchAdminQuizSubject(subjectKey);
+            document.getElementById('adminQuizManagerModal').classList.remove('hidden');
+        }
+
+        function switchAdminQuizSubject(subjectKey) {
+            currentAdminSubject = subjectKey;
+            document.querySelectorAll('.admin-subj-tab').forEach(btn => {
+                if (btn.dataset.adminSubj === subjectKey) {
+                    btn.className = "admin-subj-tab px-3.5 py-2 rounded-xl font-black text-sm bg-sky-500 text-white shadow cursor-pointer";
+                } else {
+                    btn.className = "admin-subj-tab px-3.5 py-2 rounded-xl font-bold text-sm bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 cursor-pointer";
+                }
+            });
+            cancelAdminQuestionForm();
+            renderAdminQuestionsList();
+        }
+
+        function renderAdminQuestionsList() {
+            const list = questionBank[currentAdminSubject] || [];
+            const meta = subjectMeta[currentAdminSubject];
+            document.getElementById('adminQuestionListHeader').textContent = `Danh sách câu hỏi môn ${meta.name} (${list.length} câu)`;
+
+            const container = document.getElementById('adminQuestionsListContainer');
+            if (list.length === 0) {
+                container.innerHTML = `<p class="text-center text-slate-400 font-bold py-6">Chưa có câu hỏi nào. Hãy bấm "Thêm câu hỏi mới" nhé!</p>`;
+                return;
+            }
+
+            const letters = ["A", "B", "C", "D"];
+            container.innerHTML = list.map((q, idx) => `
+                <div class="bg-white dark:bg-slate-700/60 p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-600 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="space-y-1 flex-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-300 font-black text-xs px-2.5 py-0.5 rounded-lg">Câu ${idx + 1}</span>
+                            <span class="text-xs font-extrabold text-slate-500 dark:text-slate-400">${difficultyMeta[q.difficulty] || '🟢 Dễ'}</span>
+                            ${q.visual ? `<span class="text-base">${q.visual}</span>` : ''}
+                        </div>
+                        <p class="font-black text-base text-slate-800 dark:text-white">${q.question}</p>
+                        <div class="flex flex-wrap gap-2 text-xs font-bold pt-1">
+                            ${q.options.map((opt, oIdx) => `
+                                <span class="px-2.5 py-1 rounded-lg ${oIdx === q.answer ? 'bg-emerald-100 text-emerald-800 border border-emerald-400 font-black' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">
+                                    ${letters[oIdx]}. ${opt}
+                                </span>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div class="flex sm:flex-col gap-2 flex-shrink-0">
+                        <button type="button" onclick="openAdminQuestionForm(${idx})" class="flex-1 bg-amber-100 hover:bg-amber-200 text-amber-800 font-extrabold text-xs px-3 py-2 rounded-xl cursor-pointer">
+                            ✏️ Sửa
+                        </button>
+                        <button type="button" onclick="deleteAdminQuestion(${idx})" class="flex-1 bg-rose-100 hover:bg-rose-200 text-rose-700 font-extrabold text-xs px-3 py-2 rounded-xl cursor-pointer">
+                            🗑️ Xóa
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openAdminQuestionForm(editIdx = -1) {
+            const form = document.getElementById('adminQuestionEditorForm');
+            const title = document.getElementById('adminFormTitle');
+            document.getElementById('adminEditIndex').value = editIdx;
+
+            if (editIdx >= 0 && questionBank[currentAdminSubject][editIdx]) {
+                const q = questionBank[currentAdminSubject][editIdx];
+                title.textContent = `✏️ Chỉnh sửa Câu hỏi #${editIdx + 1}`;
+                document.getElementById('adminQText').value = q.question || "";
+                document.getElementById('adminQVisual').value = q.visual || "";
+                document.getElementById('adminOpt0').value = q.options[0] || "";
+                document.getElementById('adminOpt1').value = q.options[1] || "";
+                document.getElementById('adminOpt2').value = q.options[2] || "";
+                document.getElementById('adminOpt3').value = q.options[3] || "";
+                document.getElementById('adminCorrectAns').value = String(q.answer ?? 0);
+                document.getElementById('adminQDifficulty').value = q.difficulty || "easy";
+                document.getElementById('adminQExplanation').value = q.explanation || "";
+            } else {
+                title.textContent = "➕ Thêm câu hỏi trắc nghiệm mới";
+                form.reset();
+                document.getElementById('adminEditIndex').value = -1;
+            }
+
+            form.classList.remove('hidden');
+            form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function cancelAdminQuestionForm() {
+            const form = document.getElementById('adminQuestionEditorForm');
+            if (form) {
+                form.classList.add('hidden');
+                form.reset();
+            }
+        }
+
+        async function saveAdminQuestion(event) {
+            event.preventDefault();
+            if (!isAdminAuthenticated) return;
+
+            const editIdx = parseInt(document.getElementById('adminEditIndex').value, 10);
+            const newQuestion = {
+                question: document.getElementById('adminQText').value.trim(),
+                options: [
+                    document.getElementById('adminOpt0').value.trim(),
+                    document.getElementById('adminOpt1').value.trim(),
+                    document.getElementById('adminOpt2').value.trim(),
+                    document.getElementById('adminOpt3').value.trim()
+                ],
+                answer: parseInt(document.getElementById('adminCorrectAns').value, 10),
+                difficulty: document.getElementById('adminQDifficulty').value,
+                explanation: document.getElementById('adminQExplanation').value.trim()
+            };
+
+            const visualVal = document.getElementById('adminQVisual').value.trim();
+            if (visualVal) {
+                newQuestion.visual = visualVal;
+            }
+
+            if (editIdx >= 0 && questionBank[currentAdminSubject][editIdx]) {
+                questionBank[currentAdminSubject][editIdx] = newQuestion;
+            } else {
+                questionBank[currentAdminSubject].unshift(newQuestion);
+            }
+
+            cancelAdminQuestionForm();
+            renderAdminQuestionsList();
+            playSoundEffect('correct');
+            await syncQuestionBankToCloud();
+        }
+
+        async function deleteAdminQuestion(idx) {
+            if (!isAdminAuthenticated) return;
+            if (questionBank[currentAdminSubject].length <= 1) return;
+            questionBank[currentAdminSubject].splice(idx, 1);
+            renderAdminQuestionsList();
+            playSoundEffect('wrong');
+            await syncQuestionBankToCloud();
+        }
+
+        // Gắn các hàm điều khiển lên đối tượng window
         Object.assign(window, {
             navigateTo,
             scrollToSubjects,
@@ -3125,7 +3483,13 @@
             handleBannerImageUpload,
             previewBannerAvatarUrl,
             resetBannerAvatarToDefault,
-            saveBannerAvatarRealtime
+            saveBannerAvatarRealtime,
+            openAdminQuizManager,
+            switchAdminQuizSubject,
+            openAdminQuestionForm,
+            cancelAdminQuestionForm,
+            saveAdminQuestion,
+            deleteAdminQuestion
         });
     </script>
 </body>
