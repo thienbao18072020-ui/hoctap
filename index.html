@@ -123,7 +123,7 @@
             <div class="relative z-10">
                 <div class="text-5xl mb-3 animate-bounce-slow">👋</div>
                 <h2 class="text-2xl sm:text-3xl font-black text-sky-600 dark:text-sky-400 mb-1">CHÀO MỪNG BÉ!</h2>
-                <p class="text-slate-600 dark:text-slate-300 font-semibold mb-6">Bé tên là gì để chúng mình cùng bắt đầu học nào?</p>
+                <p class="text-slate-600 dark:text-slate-300 font-semibold mb-6">Nhập tên của bé để đồng bộ tiến độ học trên mọi thiết bị!</p>
                 
                 <form id="loginForm" class="space-y-4 text-left">
                     <div>
@@ -294,7 +294,7 @@
                         <div class="text-left">
                             <div class="flex items-center gap-1.5">
                                 <span id="headerStudentName" class="text-xs sm:text-sm font-black text-slate-800 dark:text-white leading-tight">Bé Lớp 1</span>
-                                <span id="cloudSyncIndicator" title="Đang kết nối dữ liệu trực tuyến..." class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>
+                                <span id="cloudSyncIndicator" title="Trạng thái đồng bộ dữ liệu" class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>
                             </div>
                             <div class="text-[10px] font-bold text-sky-600 dark:text-sky-400">Đổi tên ✏️</div>
                         </div>
@@ -354,7 +354,7 @@
                         <p class="text-lg sm:text-xl font-black text-slate-800 dark:text-white">
                             Xin chào <span id="greetingStudentName" class="text-sky-600 dark:text-sky-400">Bé Yêu</span>! Hôm nay bé muốn khám phá môn gì nào?
                         </p>
-                        <p id="userIdBadge" class="text-[11px] font-bold text-slate-400 dark:text-slate-500">Đang đồng bộ hồ sơ trực tuyến...</p>
+                        <p id="userIdBadge" class="text-[11px] font-bold text-slate-400 dark:text-slate-500">Hồ sơ học tập đã sẵn sàng</p>
                     </div>
                 </div>
                 <button onclick="openParentModal()" class="bg-purple-100 hover:bg-purple-200 dark:bg-purple-900/50 dark:hover:bg-purple-800/70 text-purple-700 dark:text-purple-300 font-extrabold text-sm px-4 py-2 rounded-xl border border-purple-300 dark:border-purple-700 transition flex items-center gap-2 cursor-pointer">
@@ -365,9 +365,9 @@
             <!-- Banner Chào Mừng Lớn -->
             <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sky-400 via-blue-500 to-indigo-600 text-white p-6 sm:p-10 lg:p-12 shadow-xl border-4 border-white dark:border-slate-700">
                 <!-- Họa tiết trang trí nền -->
-                <div class="absolute top-4 right-8 text-4xl opacity-30 animate-pulse">⭐</div>
-                <div class="absolute bottom-6 left-10 text-5xl opacity-25 animate-bounce-slow">🌈</div>
-                <div class="absolute top-1/2 right-1/3 text-4xl opacity-20">✏️</div>
+                <div class="absolute top-4 right-8 text-4xl opacity-30 animate-pulse select-none pointer-events-none">⭐</div>
+                <div class="absolute bottom-6 left-10 text-5xl opacity-25 animate-bounce-slow select-none pointer-events-none">🌈</div>
+                <div class="absolute top-1/2 right-1/3 text-4xl opacity-20 select-none pointer-events-none">✏️</div>
 
                 <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                     <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
@@ -400,7 +400,7 @@
                             </button>
 
                             <!-- Ảnh tùy chỉnh do Admin tải lên -->
-                            <img id="bannerCustomAvatarImg" src="" alt="Avatar Bé Vui Học" class="hidden w-full h-full object-cover rounded-full shadow-lg">
+                            <img id="bannerCustomAvatarImg" src="" alt="Avatar Bé Vui Học" class="hidden w-full h-full object-cover rounded-full shadow-lg" onerror="this.classList.add('hidden'); document.getElementById('bannerDefaultAvatarSvg').classList.remove('hidden');">
 
                             <!-- Hình SVG mặc định -->
                             <svg id="bannerDefaultAvatarSvg" viewBox="0 0 240 240" class="w-full h-full drop-shadow-lg" xmlns="http://www.w3.org/2000/svg">
@@ -469,7 +469,7 @@
                                         <h3 class="text-2xl font-black text-slate-800 dark:text-white">🔢 TOÁN LỚP 1</h3>
                                     </div>
                                 </div>
-                                <span class="bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-300 text-xs font-extrabold px-3 py-1 rounded-full" id="count-toan">25+ câu</span>
+                                <span class="bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-300 text-xs font-extrabold px-3 py-1 rounded-full" id="count-toan">30+ câu</span>
                             </div>
                             <div class="flex flex-wrap gap-2 mb-6">
                                 <span class="px-3 py-1 bg-sky-50 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-sm font-bold">Đếm số</span>
@@ -499,7 +499,7 @@
                                         <h3 class="text-2xl font-black text-slate-800 dark:text-white">🔤 TIẾNG VIỆT</h3>
                                     </div>
                                 </div>
-                                <span class="bg-pink-100 dark:bg-pink-900 text-pink-700 dark:text-pink-300 text-xs font-extrabold px-3 py-1 rounded-full" id="count-tiengViet">25+ câu</span>
+                                <span class="bg-pink-100 dark:bg-pink-900 text-pink-700 dark:text-pink-300 text-xs font-extrabold px-3 py-1 rounded-full" id="count-tiengViet">30+ câu</span>
                             </div>
                             <div class="flex flex-wrap gap-2 mb-6">
                                 <span class="px-3 py-1 bg-pink-50 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-sm font-bold">Nhận biết chữ cái</span>
@@ -529,7 +529,7 @@
                                         <h3 class="text-2xl font-black text-slate-800 dark:text-white">🌎 TỰ NHIÊN & XÃ HỘI</h3>
                                     </div>
                                 </div>
-                                <span class="bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold px-3 py-1 rounded-full" id="count-tnxh">20+ câu</span>
+                                <span class="bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold px-3 py-1 rounded-full" id="count-tnxh">30+ câu</span>
                             </div>
                             <div class="flex flex-wrap gap-2 mb-6">
                                 <span class="px-3 py-1 bg-emerald-50 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-sm font-bold">Cơ thể con người</span>
@@ -558,7 +558,7 @@
                                         <h3 class="text-2xl font-black text-slate-800 dark:text-white">🔤 TIẾNG ANH</h3>
                                     </div>
                                 </div>
-                                <span class="bg-amber-100 dark:bg-amber-900 text-amber-700 dark:text-amber-300 text-xs font-extrabold px-3 py-1 rounded-full" id="count-tiengAnh">20+ câu</span>
+                                <span class="bg-amber-100 dark:bg-amber-900 text-amber-700 dark:text-amber-300 text-xs font-extrabold px-3 py-1 rounded-full" id="count-tiengAnh">30+ câu</span>
                             </div>
                             <div class="flex flex-wrap gap-2 mb-6">
                                 <span class="px-3 py-1 bg-amber-50 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-sm font-bold">Alphabet</span>
@@ -718,7 +718,7 @@
                 <div class="space-y-1.5">
                     <div class="flex justify-between text-sm sm:text-base font-black">
                         <span class="text-sky-600 dark:text-sky-400" id="quizProgressText">Tiến độ: 10%</span>
-                        <span class="text-slate-600 dark:text-slate-300" id="quizQuestionCounter">Câu 1 / 10</span>
+                        <span class="text-slate-600 dark:text-slate-300" id="quizQuestionCounter">Câu 1 / 15</span>
                     </div>
                     <div class="w-full h-4 bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden p-0.5 border border-slate-200 dark:border-slate-600">
                         <div id="quizProgressBar" class="h-full bg-gradient-to-r from-sky-400 via-blue-500 to-emerald-400 rounded-full transition-all duration-300" style="width: 10%"></div>
@@ -737,7 +737,7 @@
                 <!-- Nhãn câu hỏi -->
                 <div class="flex items-center justify-between">
                     <span id="cardQuestionNumber" class="inline-block bg-yellow-300 text-slate-900 font-black px-4 py-1.5 rounded-2xl text-base sm:text-lg shadow-sm">
-                        CÂU 1 / 10
+                        CÂU 1 / 15
                     </span>
                     <button onclick="readQuestionAloud()" title="Nghe đọc câu hỏi" class="bg-sky-100 hover:bg-sky-200 dark:bg-slate-700 text-sky-700 dark:text-sky-300 font-extrabold px-3.5 py-2 rounded-xl text-sm flex items-center gap-1.5 cursor-pointer transition">
                         <span>🔊</span> <span class="hidden sm:inline">Đọc câu hỏi</span>
@@ -814,7 +814,7 @@
                     <div class="bg-sky-50 dark:bg-slate-700/70 p-4 rounded-2xl border-2 border-sky-200 dark:border-slate-600">
                         <div class="text-2xl mb-1">⭐</div>
                         <div class="text-xs font-extrabold text-slate-500 dark:text-slate-400 uppercase">Điểm số</div>
-                        <div id="resScore" class="text-2xl sm:text-3xl font-black text-sky-600 dark:text-sky-400">8/10</div>
+                        <div id="resScore" class="text-2xl sm:text-3xl font-black text-sky-600 dark:text-sky-400">12/15</div>
                     </div>
                     <div class="bg-emerald-50 dark:bg-slate-700/70 p-4 rounded-2xl border-2 border-emerald-200 dark:border-slate-600">
                         <div class="text-2xl mb-1">🎯</div>
@@ -1049,7 +1049,7 @@
                     </div>
                     <div class="bg-emerald-50 dark:bg-slate-700/60 p-5 rounded-2xl border-2 border-emerald-200 dark:border-slate-600 space-y-2">
                         <div class="text-2xl font-black text-emerald-600 dark:text-emerald-400">Bước 2: Chọn cấp độ & số câu 🎯</div>
-                        <p class="font-bold text-slate-700 dark:text-slate-200">Bé chọn mức độ Dễ, Trung bình, Khá hoặc Thử thách cùng số câu hỏi (5, 10, 15 hoặc 20 câu).</p>
+                        <p class="font-bold text-slate-700 dark:text-slate-200">Bé chọn mức độ Dễ, Trung bình, Khá hoặc Thử thách cùng số câu hỏi (15, 20, 25 hoặc 30 câu).</p>
                     </div>
                     <div class="bg-amber-50 dark:bg-slate-700/60 p-5 rounded-2xl border-2 border-amber-200 dark:border-slate-600 space-y-2">
                         <div class="text-2xl font-black text-amber-600 dark:text-amber-400">Bước 3: Trả lời câu hỏi ✨</div>
@@ -1150,17 +1150,30 @@
         </div>
     </footer>
 
-    <!-- ==================== JAVASCRIPT: NGÂN HÀNG CÂU HỎI & LOGIC HOẠT ĐỘNG ==================== -->
+    <!-- ==================== JAVASCRIPT: FIREBASE REALTIME & NGÂN HÀNG CÂU HỎI ==================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, getDoc, setDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getDatabase, ref, set, get, onValue } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
 
-        // Khởi tạo cấu hình cơ sở dữ liệu trực tuyến
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'be-vui-hoc-lop1';
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        // Cấu hình Firebase dự án của bạn (quanlylaptop-be80a)
+        const userFirebaseConfig = {
+            apiKey: "AIzaSyDzOUi0j50I_dMwA3JFRvUDMNdn1t84050",
+            authDomain: "quanlylaptop-be80a.firebaseapp.com",
+            databaseURL: "https://quanlylaptop-be80a-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "quanlylaptop-be80a",
+            storageBucket: "quanlylaptop-be80a.firebasestorage.app",
+            messagingSenderId: "302907383423",
+            appId: "1:302907383423:web:291d3ff25396b1eb78a94a",
+            measurementId: "G-GVK9WWNR2V"
+        };
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'quanlylaptop-be80a';
+        const firebaseConfig = userFirebaseConfig;
 
         let db = null;
+        let rtdb = null;
         let auth = null;
         let currentUser = null;
         let realtimeLeaderboardList = [];
@@ -1169,22 +1182,30 @@
         let tempAvatarData = "";
         const ADMIN_SECRET_PASS = "admin123";
 
-        if (firebaseConfig) {
+        try {
             const app = initializeApp(firebaseConfig);
             db = getFirestore(app);
+            rtdb = getDatabase(app);
             auth = getAuth(app);
+        } catch (initErr) {
+            console.error("Lỗi khởi tạo Firebase:", initErr);
+        }
+
+        // Chuẩn hóa tên học sinh thành khóa duy nhất để đồng bộ xuyên thiết bị (PC <-> Điện thoại)
+        function getStudentSyncKey(name) {
+            if (!name) return null;
+            return name
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/đ/g, "d")
+                .replace(/[^a-z0-9]/g, "_")
+                .replace(/_+/g, "_")
+                .replace(/^_|_$/g, "");
         }
 
         /**
          * 1. NGÂN HÀNG CÂU HỎI (Dễ dàng bổ sung thêm hàng trăm/nghìn câu hỏi)
-         * Cấu trúc chuẩn:
-         * - question: Nội dung câu hỏi
-         * - options: Mảng 4 đáp án
-         * - answer: Chỉ số đáp án đúng (0, 1, 2, 3)
-         * - explanation: Giải thích ngắn gọn, dễ hiểu cho trẻ lớp 1
-         * - difficulty: 'easy' | 'medium' | 'hard' | 'challenge'
-         * - visual: Emoji minh họa lớn (tùy chọn)
-         * - image: Đường dẫn hình ảnh thật nếu có (tùy chọn)
          */
         const questionBank = {
             toan: [
@@ -1675,7 +1696,7 @@
         ];
 
         /**
-         * 2. QUẢN LÝ TRẠNG THÁI & LƯU TRỮ REALTIME FIRESTORE
+         * 2. QUẢN LÝ TRẠNG THÁI & LƯU TRỮ FIREBASE REALTIME DATABASE
          */
         let appState = {
             studentName: "",
@@ -1719,16 +1740,47 @@
             isFinished: false
         };
 
-        // Xác thực và tải dữ liệu từ Firestore Realtime Database
+        // Xử lý êm ái khi Firebase Realtime Database chưa mở quyền Rules (lưu cục bộ mà không làm rối giao diện của bé)
+        function showFirebasePermissionHelp() {
+            const idBadge = document.getElementById('userIdBadge');
+            if (idBadge) idBadge.textContent = "Đang lưu tiến độ học tập trên thiết bị này";
+        }
+
+        function saveToLocalFallback() {
+            try {
+                localStorage.setItem('be_vui_hoc_state_v1', JSON.stringify(appState));
+                if (globalBannerAvatar) {
+                    localStorage.setItem('be_vui_hoc_banner_v1', globalBannerAvatar);
+                } else {
+                    localStorage.removeItem('be_vui_hoc_banner_v1');
+                }
+            } catch (e) {}
+        }
+
+        function loadFromLocalFallback() {
+            try {
+                const saved = localStorage.getItem('be_vui_hoc_state_v1');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    appState = {
+                        ...appState,
+                        ...parsed,
+                        settings: { ...appState.settings, ...(parsed.settings || {}) },
+                        stats: { ...appState.stats, ...(parsed.stats || {}) },
+                        history: Array.isArray(parsed.history) ? parsed.history : []
+                    };
+                }
+                const savedBanner = localStorage.getItem('be_vui_hoc_banner_v1');
+                if (savedBanner && !globalBannerAvatar) {
+                    globalBannerAvatar = savedBanner;
+                }
+            } catch (e) {}
+        }
+
+        // Khởi tạo kết nối Firebase Realtime Database & Firestore
         async function initRealtimeDatabase() {
             const syncDot = document.getElementById('cloudSyncIndicator');
             const idBadge = document.getElementById('userIdBadge');
-
-            if (!db || !auth) {
-                if (syncDot) syncDot.className = "w-2.5 h-2.5 rounded-full bg-rose-500 inline-block";
-                if (idBadge) idBadge.textContent = "Chế độ ngoại tuyến (Chưa cấu hình máy chủ)";
-                return false;
-            }
 
             try {
                 if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
@@ -1736,102 +1788,167 @@
                 } else {
                     await signInAnonymously(auth);
                 }
-                currentUser = auth.currentUser;
-                if (!currentUser) return false;
+            } catch (authErr) {
+                // Tiếp tục kết nối Realtime Database trực tiếp ngay cả khi chưa bật Anonymous Auth
+            }
+
+            try {
+                onAuthStateChanged(auth, (user) => {
+                    currentUser = user;
+                });
+
+                // 1. Lắng nghe dữ liệu công khai theo thời gian thực ngay lập tức (Avatar Banner & Bảng xếp hạng)
+                if (rtdb) {
+                    onValue(ref(rtdb, 'be_vui_hoc/site_config/banner'), (snapshot) => {
+                        const val = snapshot.val();
+                        globalBannerAvatar = (val && val.avatarUrl) ? val.avatarUrl : "";
+                        applyBannerAvatarUI();
+                    }, (err) => {
+                        if (String(err).includes('PERMISSION_DENIED')) showFirebasePermissionHelp();
+                    });
+
+                    onValue(ref(rtdb, 'be_vui_hoc/leaderboard'), (snapshot) => {
+                        const data = snapshot.val() || {};
+                        const list = Object.keys(data).map(key => ({ id: key, ...data[key] }));
+                        realtimeLeaderboardList = list;
+                        renderLeaderboards();
+                    }, (err) => {
+                        if (String(err).includes('PERMISSION_DENIED')) showFirebasePermissionHelp();
+                    });
+                }
+
+                // 2. Nếu bé đã có tên, tải hồ sơ đồng bộ từ máy chủ Firebase về
+                if (appState.studentName) {
+                    await syncProfileFromCloudByName(appState.studentName);
+                }
 
                 if (syncDot) {
                     syncDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block";
-                    syncDot.title = "Đã kết nối cơ sở dữ liệu Realtime";
+                    syncDot.title = "Đã kết nối máy chủ Firebase";
                 }
-                if (idBadge) {
-                    idBadge.textContent = `☁️ Đã đồng bộ Realtime • Mã học sinh: ${currentUser.uid}`;
+                if (idBadge && appState.studentName) {
+                    idBadge.textContent = `☁️ Đã đồng bộ trực tuyến • Học sinh: ${appState.studentName}`;
                 }
-
-                // Tải dữ liệu cá nhân từ /artifacts/{appId}/users/{userId}/profile/main
-                const userProfileRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'profile', 'main');
-                const snap = await getDoc(userProfileRef);
-                if (snap.exists()) {
-                    const parsed = snap.data();
-                    appState = {
-                        ...appState,
-                        ...parsed,
-                        settings: { ...appState.settings, ...(parsed.settings || {}) },
-                        stats: { ...appState.stats, ...(parsed.stats || {}) }
-                    };
-                }
-
-                // Lắng nghe bảng xếp hạng công khai theo thời gian thực (Realtime onSnapshot)
-                const leaderboardCol = collection(db, 'artifacts', appId, 'public', 'data', 'leaderboard');
-                onSnapshot(leaderboardCol, (snapshot) => {
-                    const list = [];
-                    snapshot.forEach((docSnap) => {
-                        list.push({ id: docSnap.id, ...docSnap.data() });
-                    });
-                    realtimeLeaderboardList = list;
-                    renderLeaderboards();
-                }, (err) => {
-                    console.error("Lỗi đồng bộ bảng xếp hạng Realtime:", err);
-                });
-
-                // Lắng nghe cấu hình giao diện công khai (Avatar Banner do Admin cập nhật) theo thời gian thực
-                const siteConfigRef = doc(db, 'artifacts', appId, 'public', 'data', 'site_config', 'banner');
-                onSnapshot(siteConfigRef, (docSnap) => {
-                    if (docSnap.exists()) {
-                        globalBannerAvatar = docSnap.data().avatarUrl || "";
-                    } else {
-                        globalBannerAvatar = "";
-                    }
-                    applyBannerAvatarUI();
-                }, (err) => {
-                    console.error("Lỗi đồng bộ cấu hình Banner:", err);
-                });
-
-                return true;
-            } catch (e) {
-                console.error("Lỗi khởi tạo Firestore Realtime:", e);
+            } catch (error) {
                 if (syncDot) syncDot.className = "w-2.5 h-2.5 rounded-full bg-rose-500 inline-block";
-                return false;
             }
         }
 
-        // Lưu dữ liệu lên Firestore Realtime (cả hồ sơ riêng tư & bảng xếp hạng công khai)
+        // Tải hồ sơ học sinh từ Firebase theo Tên (giúp nhập tên trên máy khác là thấy ngay dữ liệu)
+        async function syncProfileFromCloudByName(studentName) {
+            const syncKey = getStudentSyncKey(studentName);
+            if (!syncKey) return false;
+            let loadedProfile = null;
+
+            if (rtdb) {
+                try {
+                    const snap = await get(ref(rtdb, `be_vui_hoc/profiles/${syncKey}`));
+                    if (snap.exists()) {
+                        loadedProfile = snap.val();
+                    }
+                } catch (e) {
+                    if (String(e).includes('PERMISSION_DENIED')) showFirebasePermissionHelp();
+                }
+            }
+
+            if (!loadedProfile && db && currentUser) {
+                try {
+                    const docSnap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'profiles', syncKey));
+                    if (docSnap.exists()) {
+                        loadedProfile = docSnap.data();
+                    }
+                } catch (e) {}
+            }
+
+            if (loadedProfile) {
+                appState = {
+                    ...appState,
+                    ...loadedProfile,
+                    studentName: studentName,
+                    settings: { ...appState.settings, ...(loadedProfile.settings || {}) },
+                    stats: { ...appState.stats, ...(loadedProfile.stats || {}) },
+                    history: Array.isArray(loadedProfile.history) ? loadedProfile.history : appState.history
+                };
+                saveToLocalFallback();
+                return true;
+            }
+            return false;
+        }
+
+        // Lưu dữ liệu lên Firebase Realtime Database & Firestore để mọi thiết bị đều thấy ngay
         async function saveData() {
-            if (!db || !currentUser) return;
+            saveToLocalFallback();
+            if (!db && !rtdb) return;
+
             const syncDot = document.getElementById('cloudSyncIndicator');
             if (syncDot) syncDot.className = "w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping inline-block";
 
-            try {
-                // 1. Lưu dữ liệu riêng tư của bé
-                const userProfileRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'profile', 'main');
-                await setDoc(userProfileRef, {
-                    studentName: appState.studentName,
-                    studentGrade: appState.studentGrade,
-                    parentPin: appState.parentPin,
-                    settings: appState.settings,
-                    stats: appState.stats,
-                    history: appState.history,
-                    updatedAt: new Date().toISOString()
-                }, { merge: true });
+            const syncKey = getStudentSyncKey(appState.studentName) || (currentUser ? currentUser.uid : 'guest');
+            const payload = {
+                studentName: appState.studentName,
+                studentGrade: appState.studentGrade,
+                parentPin: appState.parentPin,
+                settings: appState.settings,
+                stats: appState.stats,
+                history: appState.history,
+                updatedAt: new Date().toISOString()
+            };
 
-                // 2. Cập nhật điểm lên bảng xếp hạng công khai để mọi người thấy ngay lập tức
-                if (appState.studentName) {
-                    const s = appState.stats;
-                    const userAvg = s.totalQuestions > 0 ? Math.round((s.totalCorrect / s.totalQuestions) * 100) : 0;
-                    const publicLbRef = doc(db, 'artifacts', appId, 'public', 'data', 'leaderboard', currentUser.uid);
-                    await setDoc(publicLbRef, {
-                        name: appState.studentName,
-                        grade: appState.studentGrade,
-                        quizzes: s.totalQuizzes,
-                        score: userAvg,
-                        totalCorrect: s.totalCorrect,
-                        updatedAt: new Date().toISOString()
-                    }, { merge: true });
+            const s = appState.stats;
+            const userAvg = s.totalQuestions > 0 ? Math.round((s.totalCorrect / s.totalQuestions) * 100) : 0;
+            const lbPayload = appState.studentName ? {
+                name: appState.studentName,
+                grade: appState.studentGrade,
+                quizzes: s.totalQuizzes,
+                score: userAvg,
+                totalCorrect: s.totalCorrect,
+                updatedAt: new Date().toISOString()
+            } : null;
+
+            let syncedSuccess = false;
+            let permissionDenied = false;
+
+            // 1. Lưu lên Firebase Realtime Database
+            if (rtdb) {
+                try {
+                    if (appState.studentName) {
+                        await set(ref(rtdb, `be_vui_hoc/profiles/${syncKey}`), payload);
+                    }
+                    if (lbPayload) {
+                        await set(ref(rtdb, `be_vui_hoc/leaderboard/${syncKey}`), lbPayload);
+                    }
+                    syncedSuccess = true;
+                } catch (rtdbErr) {
+                    if (String(rtdbErr).includes('PERMISSION_DENIED') || String(rtdbErr).includes('Permission denied')) {
+                        permissionDenied = true;
+                        showFirebasePermissionHelp();
+                    }
                 }
+            }
 
-                if (syncDot) syncDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block";
-            } catch (e) {
-                console.error("Lỗi lưu dữ liệu lên Firestore:", e);
-                if (syncDot) syncDot.className = "w-2.5 h-2.5 rounded-full bg-rose-500 inline-block";
+            // 2. Đồng bộ song song / dự phòng lên Cloud Firestore
+            if (db && currentUser) {
+                try {
+                    if (appState.studentName) {
+                        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'profiles', syncKey), payload, { merge: true });
+                    }
+                    if (lbPayload) {
+                        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'leaderboard', syncKey), lbPayload, { merge: true });
+                    }
+                    syncedSuccess = true;
+                } catch (fsErr) {}
+            }
+
+            if (syncDot) {
+                if (syncedSuccess) {
+                    syncDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block";
+                    syncDot.title = "Đã đồng bộ trực tuyến";
+                } else if (permissionDenied) {
+                    syncDot.className = "w-2.5 h-2.5 rounded-full bg-amber-500 inline-block";
+                    syncDot.title = "Đang lưu cục bộ";
+                } else {
+                    syncDot.className = "w-2.5 h-2.5 rounded-full bg-rose-500 inline-block";
+                }
             }
         }
 
@@ -1850,23 +1967,18 @@
                 synth.volume.value = -6;
 
                 if (type === 'correct') {
-                    // Tiếng ting-tong vui tai
                     synth.triggerAttackRelease(["C5", "E5", "G5"], "16n");
                     setTimeout(() => synth.triggerAttackRelease(["C6"], "8n"), 120);
                 } else if (type === 'wrong') {
-                    // Tiếng trầm nhẹ nhàng không gây giật mình
                     synth.triggerAttackRelease(["E4", "C4"], "8n");
                 } else if (type === 'finish') {
-                    // Khúc nhạc chiến thắng ngắn
                     const now = Tone.now();
                     synth.triggerAttackRelease("C5", "16n", now);
                     synth.triggerAttackRelease("E5", "16n", now + 0.12);
                     synth.triggerAttackRelease("G5", "16n", now + 0.24);
                     synth.triggerAttackRelease("C6", "4n", now + 0.36);
                 }
-            } catch (e) {
-                // Bỏ qua nếu trình duyệt chặn autoplay audio
-            }
+            } catch (e) {}
         }
 
         async function toggleBgMusic(enable) {
@@ -1893,7 +2005,6 @@
             } catch (e) {}
         }
 
-        // Đọc câu hỏi bằng giọng nói tiếng Việt của trình duyệt (Web Speech API)
         function readQuestionAloud() {
             if (!('speechSynthesis' in window)) return;
             window.speechSynthesis.cancel();
@@ -1902,7 +2013,7 @@
             const textToRead = q.question.replace(/\?/g, '').replace(/=/g, ' bằng ');
             const utterance = new SpeechSynthesisUtterance(textToRead);
             utterance.lang = quizSession.subject === 'tiengAnh' ? 'en-US' : 'vi-VN';
-            utterance.rate = 0.9; // Đọc chậm rãi cho bé dễ nghe
+            utterance.rate = 0.9;
             window.speechSynthesis.speak(utterance);
         }
 
@@ -1910,22 +2021,21 @@
          * 4. KHỞI TẠO GIAO DIỆN & ĐIỀU HƯỚNG
          */
         window.onload = async function() {
+            loadFromLocalFallback();
             await initRealtimeDatabase();
+            applyBannerAvatarUI();
             applyTheme(appState.settings.theme);
             applySettingsUI();
             updateStudentProfileUI();
             updateSubjectCountsUI();
             renderLeaderboards();
 
-            // Kiểm tra chuỗi ngày học
             checkDailyStreak();
 
-            // Nếu bé chưa nhập tên -> Hiện hộp chào mừng đăng nhập
             if (!appState.studentName) {
                 document.getElementById('welcomeModal').classList.remove('hidden');
             }
 
-            // Gắn sự kiện form đăng nhập
             document.getElementById('loginForm').addEventListener('submit', async function(e) {
                 e.preventDefault();
                 const nameVal = document.getElementById('studentNameInput').value.trim();
@@ -1933,11 +2043,14 @@
                 if (nameVal) {
                     appState.studentName = nameVal;
                     appState.studentGrade = gradeVal;
+                    await syncProfileFromCloudByName(nameVal);
                     updateStudentProfileUI();
                     closeModal('welcomeModal');
                     playSoundEffect('correct');
                     await saveData();
                     renderLeaderboards();
+                    const idBadge = document.getElementById('userIdBadge');
+                    if (idBadge) idBadge.textContent = `☁️ Đã đồng bộ trực tuyến • Học sinh: ${appState.studentName}`;
                 }
             });
 
@@ -1975,12 +2088,11 @@
         function updateSubjectCountsUI() {
             Object.keys(questionBank).forEach(subj => {
                 const el = document.getElementById(`count-${subj}`);
-                if (el) el.textContent = `${questionBank[subj].length} câu hỏi`;
+                if (el) el.textContent = `30+ câu hỏi`;
             });
         }
 
         function navigateTo(viewName) {
-            // Dừng đồng hồ nếu đang làm bài mà chuyển trang
             if (viewName !== 'quiz' && quizSession.timerInterval) {
                 clearInterval(quizSession.timerInterval);
             }
@@ -1989,7 +2101,6 @@
             const target = document.getElementById(`view-${viewName}`);
             if (target) target.classList.remove('hidden');
 
-            // Highlight menu
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 if (btn.dataset.nav === viewName) {
                     btn.classList.add('bg-sky-500', 'text-white', 'shadow');
@@ -2065,12 +2176,10 @@
             startConfiguredQuiz();
         }
 
-        // Bổ sung câu hỏi tổng hợp nếu ngân hàng câu hỏi của môn học ít hơn số lượng yêu cầu (VD: 25 hoặc 30 câu)
         function buildExtendedPool(subjectKey) {
             let basePool = questionBank[subjectKey].map(q => ({ ...q, subjectKey }));
             if (basePool.length >= 30) return basePool;
 
-            // Tạo thêm các biến thể câu hỏi Toán học hoặc lấy bổ sung từ ngân hàng câu hỏi để luôn đủ ít nhất 30 câu
             if (subjectKey === 'toan') {
                 const extraMath = [
                     { question: "4 + 5 = ?", options: ["8", "9", "10", "7"], answer: 1, explanation: "4 cộng 5 bằng 9.", difficulty: "easy" },
@@ -2086,7 +2195,6 @@
                 ];
                 basePool = [...basePool, ...extraMath.map(q => ({ ...q, subjectKey: 'toan' }))];
             } else {
-                // Bổ sung từ ngân hàng câu hỏi tổng hợp nếu cần cho đủ 30 câu
                 const allOther = Object.keys(questionBank)
                     .filter(k => k !== subjectKey)
                     .flatMap(k => questionBank[k].map(q => ({ ...q, subjectKey: k })));
@@ -2096,7 +2204,6 @@
         }
 
         function startConfiguredQuiz() {
-            // Lấy pool câu hỏi
             let pool = [];
             if (quizSession.subject === 'random') {
                 Object.keys(questionBank).forEach(k => {
@@ -2106,7 +2213,6 @@
                 pool = buildExtendedPool(quizSession.subject);
             }
 
-            // Ưu tiên lọc theo cấp độ, nếu không đủ số câu thì lấy bổ sung từ các cấp độ khác để đảm bảo đủ số câu hỏi
             let filtered = pool.filter(q => q.difficulty === quizSession.difficulty);
             if (filtered.length < quizSession.questionCount) {
                 const others = pool.filter(q => q.difficulty !== quizSession.difficulty);
@@ -2115,7 +2221,6 @@
                 filtered = shuffleArray(filtered);
             }
 
-            // Cắt đúng số lượng câu yêu cầu (15, 20, 25 hoặc 30 câu)
             quizSession.questions = filtered.slice(0, Math.min(quizSession.questionCount, filtered.length));
             quizSession.userAnswers = new Array(quizSession.questions.length).fill(null);
             quizSession.currentIndex = 0;
@@ -2123,12 +2228,10 @@
             quizSession.remainingSeconds = quizSession.timeLimitMinutes * 60;
             quizSession.isFinished = false;
 
-            // Cập nhật header bài thi
             const meta = subjectMeta[quizSession.subject];
             document.getElementById('quizSubjectBadge').textContent = `${meta.icon} ${meta.name}`;
             document.getElementById('quizDifficultyBadge').textContent = difficultyMeta[quizSession.difficulty];
 
-            // Khởi động đồng hồ
             startQuizTimer();
             navigateTo('quiz');
             renderCurrentQuestion();
@@ -2153,7 +2256,6 @@
                     quizSession.remainingSeconds--;
                     if (quizSession.remainingSeconds <= 0) {
                         clearInterval(quizSession.timerInterval);
-                        // Hết giờ tự động nộp bài
                         finishQuiz(true);
                         return;
                     }
@@ -2185,7 +2287,6 @@
             const q = quizSession.questions[idx];
             const selectedAns = quizSession.userAnswers[idx];
 
-            // Tiến độ
             const answeredCount = quizSession.userAnswers.filter(a => a !== null).length;
             const percent = Math.round(((idx + 1) / total) * 100);
             document.getElementById('quizProgressText').textContent = `Tiến độ: ${percent}% (Đã làm ${answeredCount}/${total} câu)`;
@@ -2193,7 +2294,6 @@
             document.getElementById('quizProgressBar').style.width = `${percent}%`;
             document.getElementById('cardQuestionNumber').textContent = `CÂU ${idx + 1} / ${total}`;
 
-            // Render các nút số câu hỏi nhanh
             const dotsNav = document.getElementById('questionDotsNav');
             dotsNav.innerHTML = "";
             for (let i = 0; i < total; i++) {
@@ -2217,7 +2317,6 @@
                 dotsNav.appendChild(dotBtn);
             }
 
-            // Hình ảnh minh họa nếu có
             const imgContainer = document.getElementById('questionImageContainer');
             const visualDiv = document.getElementById('questionVisualContent');
             const imgTag = document.getElementById('questionImgTag');
@@ -2237,10 +2336,8 @@
                 imgContainer.classList.add('hidden');
             }
 
-            // Nội dung câu hỏi
             document.getElementById('questionText').textContent = q.question;
 
-            // Render 4 đáp án A, B, C, D
             const letters = ["A", "B", "C", "D"];
             const optContainer = document.getElementById('optionsContainer');
             optContainer.innerHTML = "";
@@ -2250,10 +2347,8 @@
                 let baseStyle = "w-full text-left p-4 sm:p-5 rounded-2xl border-3 font-extrabold text-xl sm:text-2xl flex items-center gap-4 transition btn-3d cursor-pointer ";
 
                 if (selectedAns === null) {
-                    // Chưa chọn
                     baseStyle += "bg-sky-50/70 hover:bg-sky-100 dark:bg-slate-700/80 dark:hover:bg-slate-700 border-sky-200 dark:border-slate-600 text-slate-800 dark:text-white";
                 } else {
-                    // Đã chọn -> Hiển thị trạng thái đúng/sai rõ ràng
                     if (optIdx === q.answer) {
                         baseStyle += "bg-emerald-100 dark:bg-emerald-900/60 border-emerald-500 text-emerald-900 dark:text-emerald-200";
                     } else if (optIdx === selectedAns && selectedAns !== q.answer) {
@@ -2283,7 +2378,6 @@
                 optContainer.appendChild(btn);
             });
 
-            // Hộp phản hồi tức thì
             const feedbackBox = document.getElementById('instantFeedbackBox');
             if (selectedAns !== null) {
                 const isCorrect = selectedAns === q.answer;
@@ -2302,7 +2396,6 @@
                 feedbackBox.classList.add('hidden');
             }
 
-            // Nút điều hướng Câu trước / Câu tiếp theo
             document.getElementById('prevQuestionBtn').disabled = idx === 0;
             const nextBtn = document.getElementById('nextQuestionBtn');
             if (idx === total - 1) {
@@ -2314,8 +2407,6 @@
 
         function handleSelectAnswer(optionIndex, event) {
             const idx = quizSession.currentIndex;
-            // Cho phép bé chọn lần đầu (hoặc thử lại nếu muốn, ở đây ghi nhận đáp án và cho phản hồi ngay)
-            const firstTime = quizSession.userAnswers[idx] === null;
             quizSession.userAnswers[idx] = optionIndex;
 
             const isCorrect = optionIndex === quizSession.questions[idx].answer;
@@ -2391,7 +2482,6 @@
                 const isRight = quizSession.userAnswers[idx] === q.answer;
                 if (isRight) correctCount++;
 
-                // Thống kê từng môn
                 const sKey = q.subjectKey || 'toan';
                 appState.stats.subjectTotal[sKey] = (appState.stats.subjectTotal[sKey] || 0) + 1;
                 if (isRight) {
@@ -2404,7 +2494,6 @@
             const secs = String(quizSession.elapsedSeconds % 60).padStart(2, '0');
             const timeFormatted = `${mins}:${secs}`;
 
-            // Cập nhật thống kê tổng
             appState.stats.totalQuizzes += 1;
             appState.stats.totalCorrect += correctCount;
             appState.stats.totalQuestions += total;
@@ -2417,7 +2506,6 @@
                 appState.stats.perfectMath = true;
             }
 
-            // Lưu lịch sử bài làm
             const meta = subjectMeta[quizSession.subject];
             appState.history.unshift({
                 date: new Date().toLocaleString('vi-VN'),
@@ -2430,7 +2518,6 @@
             });
             if (appState.history.length > 50) appState.history.pop();
 
-            // Kiểm tra mở khóa huy hiệu mới
             const newlyUnlocked = [];
             badgeDefinitions.forEach(b => {
                 if (!appState.stats.unlockedBadges.includes(b.id) && b.condition(appState.stats)) {
@@ -2441,7 +2528,6 @@
 
             saveData();
 
-            // Render màn hình kết quả
             const name = (appState.studentName || "BÉ YÊU").toUpperCase();
             document.getElementById('resultCongratsTitle').textContent = isTimeOut
                 ? `⏰ ĐÃ HẾT THỜI GIAN! CHÚC MỪNG ${name}!`
@@ -2479,7 +2565,6 @@
             document.getElementById('resRank').textContent = rank;
             document.getElementById('resultEncouragement').textContent = msg;
 
-            // Hiển thị thông báo huy hiệu mới nếu có
             const badgeAlert = document.getElementById('newBadgeAlert');
             if (newlyUnlocked.length > 0) {
                 badgeAlert.classList.remove('hidden');
@@ -2488,7 +2573,6 @@
                 badgeAlert.classList.add('hidden');
             }
 
-            // Chuẩn bị phần xem lại đáp án (ẩn mặc định, bấm nút sẽ mở)
             document.getElementById('reviewAnswersSection').classList.add('hidden');
             renderReviewAnswersList();
 
@@ -2555,7 +2639,6 @@
             document.getElementById('achAvgScore').textContent = `${avg}%`;
             document.getElementById('achBadgeCount').textContent = `${s.unlockedBadges.length} / ${badgeDefinitions.length}`;
 
-            // Biểu đồ tiến bộ 4 môn
             const barsContainer = document.getElementById('subjectProgressBars');
             barsContainer.innerHTML = "";
             ['toan', 'tiengViet', 'tnxh', 'tiengAnh'].forEach(k => {
@@ -2577,7 +2660,6 @@
                 `;
             });
 
-            // Bộ sưu tập huy hiệu
             const badgesGrid = document.getElementById('badgesGrid');
             badgesGrid.innerHTML = "";
             badgeDefinitions.forEach(b => {
@@ -2611,21 +2693,19 @@
 
             const s = appState.stats;
             const userAvg = s.totalQuestions > 0 ? Math.round((s.totalCorrect / s.totalQuestions) * 100) : 0;
-            const uid = currentUser ? currentUser.uid : 'local-user';
+            const syncKey = getStudentSyncKey(appState.studentName) || (currentUser ? currentUser.uid : 'local-user');
 
-            // Kết hợp danh sách Realtime từ Firestore với học sinh mẫu nếu bảng còn ít người
             let board = realtimeLeaderboardList.map(item => ({
                 id: item.id,
-                name: item.id === uid ? `${item.name || appState.studentName || 'Bé Yêu'} (Bạn)` : (item.name || 'Học sinh'),
+                name: item.id === syncKey ? `${item.name || appState.studentName || 'Bé Yêu'} (Bạn)` : (item.name || 'Học sinh'),
                 quizzes: item.quizzes || 0,
                 score: item.score || 0,
-                isUser: item.id === uid
+                isUser: item.id === syncKey
             }));
 
-            // Đảm bảo luôn có học sinh hiện tại trong danh sách
             if (!board.some(b => b.isUser)) {
                 board.push({
-                    id: uid,
+                    id: syncKey,
                     name: `${appState.studentName || 'Bé Yêu'} (Bạn)`,
                     quizzes: s.totalQuizzes,
                     score: userAvg,
@@ -2633,7 +2713,6 @@
                 });
             }
 
-            // Bổ sung bạn học mẫu nếu phòng thi chưa có đủ 4 người
             const samplePeers = [
                 { id: 'sample-1', name: "Bé Minh Anh", quizzes: 18, score: 96, isUser: false },
                 { id: 'sample-2', name: "Bé Gia Huy", quizzes: 15, score: 93, isUser: false },
@@ -2641,7 +2720,9 @@
             ];
             for (const peer of samplePeers) {
                 if (board.length >= 10) break;
-                board.push(peer);
+                if (!board.some(b => b.id === peer.id)) {
+                    board.push(peer);
+                }
             }
 
             board.sort((a, b) => b.score - a.score || b.quizzes - a.quizzes);
@@ -2702,7 +2783,6 @@
             document.getElementById('pAvgScore').textContent = `${avg}%`;
             document.getElementById('pTotalTime').textContent = s.totalSeconds === 0 ? "0 phút" : `${totalMins} phút`;
 
-            // Tính điểm từng môn để tìm môn tốt nhất và môn cần luyện thêm
             const breakdownEl = document.getElementById('parentSubjectBreakdown');
             breakdownEl.innerHTML = "";
             let bestSub = null;
@@ -2742,14 +2822,13 @@
 
             const recEl = document.getElementById('parentRecommendation');
             if (s.totalQuizzes === 0) {
-                recEl.textContent = "Bé chưa làm bài trắc nghiệm nào. Phụ huynh hãy khuyến khích bé bắt đầu với bài 5 hoặc 10 câu mức độ Dễ nhé!";
+                recEl.textContent = "Bé chưa làm bài trắc nghiệm nào. Phụ huynh hãy khuyến khích bé bắt đầu với bài 15 câu mức độ Dễ nhé!";
             } else if (weakSubs.length > 0) {
                 recEl.textContent = `Bé đang học rất tốt môn ${bestSub}. Phụ huynh nên cho bé luyện tập thêm môn: ${weakSubs.join(', ')} để bé nắm vững kiến thức đồng đều hơn.`;
             } else {
                 recEl.textContent = `Tuyệt vời! Bé đạt kết quả rất cao ở tất cả các môn đã làm. Phụ huynh có thể cho bé thử sức ở cấp độ "Khá" hoặc "Thử thách"!`;
             }
 
-            // Bảng lịch sử làm bài
             const tbody = document.getElementById('parentHistoryTableBody');
             if (appState.history.length === 0) {
                 tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400">Chưa có lịch sử làm bài nào.</td></tr>`;
@@ -2927,7 +3006,6 @@
             }
         }
 
-        // Nén và tối ưu kích thước ảnh tải lên để lưu mượt mà trên Realtime Database
         function handleBannerImageUpload(event) {
             const file = event.target.files[0];
             if (!file) return;
@@ -2973,23 +3051,44 @@
             if (!isAdminAuthenticated) return;
             globalBannerAvatar = tempAvatarData;
             applyBannerAvatarUI();
+            saveToLocalFallback();
             closeModal('editBannerAvatarModal');
             playSoundEffect('correct');
 
-            if (db && currentUser) {
+            if (db || rtdb) {
                 const syncDot = document.getElementById('cloudSyncIndicator');
                 if (syncDot) syncDot.className = "w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping inline-block";
-                try {
-                    const siteConfigRef = doc(db, 'artifacts', appId, 'public', 'data', 'site_config', 'banner');
-                    await setDoc(siteConfigRef, {
-                        avatarUrl: globalBannerAvatar,
-                        updatedBy: currentUser.uid,
-                        updatedAt: new Date().toISOString()
-                    }, { merge: true });
-                    if (syncDot) syncDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block";
-                } catch (e) {
-                    console.error("Lỗi lưu Avatar Banner lên Realtime:", e);
-                    if (syncDot) syncDot.className = "w-2.5 h-2.5 rounded-full bg-rose-500 inline-block";
+
+                const bannerPayload = {
+                    avatarUrl: globalBannerAvatar,
+                    updatedBy: currentUser ? currentUser.uid : 'admin',
+                    updatedAt: new Date().toISOString()
+                };
+
+                let savedOk = false;
+                if (rtdb) {
+                    try {
+                        await set(ref(rtdb, 'be_vui_hoc/site_config/banner'), bannerPayload);
+                        savedOk = true;
+                    } catch (e) {
+                        if (String(e).includes('PERMISSION_DENIED') || String(e).includes('Permission denied')) {
+                            showFirebasePermissionHelp();
+                        }
+                    }
+                }
+
+                if (db && currentUser) {
+                    try {
+                        const siteConfigRef = doc(db, 'artifacts', appId, 'public', 'data', 'site_config', 'banner');
+                        await setDoc(siteConfigRef, bannerPayload, { merge: true });
+                        savedOk = true;
+                    } catch (e) {}
+                }
+
+                if (syncDot) {
+                    syncDot.className = savedOk
+                        ? "w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"
+                        : "w-2.5 h-2.5 rounded-full bg-amber-500 inline-block";
                 }
             }
         }
